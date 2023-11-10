@@ -10,25 +10,18 @@ from rest_framework.authtoken.serializers import AuthTokenSerializer
 from .serializers import UserSerializer, RegisterSerializer
 from rest_framework.exceptions import APIException
 from rest_framework import generics, permissions, status
-from rest_framework.permissions import IsAuthenticated
-from rest_framework.views import APIView
-from django.core.mail import send_mail 
+
 import jwt
 import time
 from django.shortcuts import get_object_or_404, redirect
 
-
-class user1(CreateModelMixin, GenericViewSet):
-
-    queryset = get_user_model().objects.all()
-    serializer_class = RegisterSerializer
 
 class view_all(viewsets.ModelViewSet):   
     queryset =  profile.objects.all()
     serializer_class = UserSerializer
 
 
-class Register(generics.GenericAPIView):
+class sign_up(generics.GenericAPIView):
     serializer_class = RegisterSerializer
 
     def post(self, request, *args, **kwargs):
@@ -77,38 +70,40 @@ class Login(generics.GenericAPIView):
 
 
 
+# from rest_framework.permissions import IsAuthenticated
+# from rest_framework.views import APIView
+# from django.core.mail import send_mail  
+# class sending_email(APIView):
+#     permission_classes = [IsAuthenticated]
 
-class sending_email(APIView):
-    permission_classes = [IsAuthenticated]
+#     def get(self, request):
+#         user = request.user
+#         SECRET_KEY = 'my-secret-key'
+#         payload = {'email': user.email, 'is_confirmed': False}
+#         expiration_time = 60 * 60 
+#         token = jwt.encode({'exp': int(time.time()) + expiration_time, **payload}, SECRET_KEY, algorithm='HS256')
+#         CONFIRMATION_URL = f'http://127.0.0.1:8000/api/secure/UserProfileAPIViewjwt={token.decode()}'
+#         subject = 'Subject of the Email'
+#         message = f"""welcome
+#         Please click this link to confirm your account: {CONFIRMATION_URL} """
+#         from_email = 'aliemailsenderpy@gmail.com' # Your email address
+#         recipient_list = [user.email] # The list of recipient email addresses
+#         send_mail(subject, message, from_email, recipient_list)
 
-    def get(self, request):
-        user = request.user
-        SECRET_KEY = 'my-secret-key'
-        payload = {'email': user.email, 'is_confirmed': False}
-        expiration_time = 60 * 60 
-        token = jwt.encode({'exp': int(time.time()) + expiration_time, **payload}, SECRET_KEY, algorithm='HS256')
-        CONFIRMATION_URL = f'http://127.0.0.1:8000/api/secure/UserProfileAPIViewjwt={token.decode()}'
-        subject = 'Subject of the Email'
-        message = f"""welcome
-        Please click this link to confirm your account: {CONFIRMATION_URL} """
-        from_email = 'aliemailsenderpy@gmail.com' # Your email address
-        recipient_list = [user.email] # The list of recipient email addresses
-        send_mail(subject, message, from_email, recipient_list)
-
-        return Response({"detail": f"Email sent for User {user.username}  confirm : {CONFIRMATION_URL} "})
+#         return Response({"detail": f"Email sent for User {user.username}  confirm : {CONFIRMATION_URL} "})
 
 
-class UserProfileAPIView(APIView):
-    permission_classes = [IsAuthenticated]
+# class UserProfileAPIView(APIView):
+#     permission_classes = [IsAuthenticated]
 
-    def get(self, request):
-        user_id = request.user.id
-        user = profile.objects.get(id=user_id)
-        user.confirm = True 
-        user.save()
-        serialized_user = UserSerializer(user)
-        return Response({
-            "detail":f"wellcome you are confirmed",
-            })
-    
+#     def get(self, request):
+#         user_id = request.user.id
+#         user = profile.objects.get(id=user_id)
+#         user.confirm = True 
+#         user.save()
+#         serialized_user = UserSerializer(user)
+#         return Response({
+#             "detail":f"wellcome you are confirmed",
+#             })
+ 
 

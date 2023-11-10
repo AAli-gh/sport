@@ -34,7 +34,7 @@ class profile(models.Model):
 
     password = models.CharField(max_length=128, validators=[password_validator], null=False)
     Add_Time = models.DateTimeField(auto_now =True , editable=False)
-    confirm =  models.BooleanField(default = False)
+    
 
     def __str__(self):
         return self.username

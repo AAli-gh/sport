@@ -5,19 +5,8 @@ from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
 
 
-# class user_serializer(serializers.ModelSerializer) :
-    # class Meta :
-        # model = profile 
-        # fields =('__all__')
-        # extra_kwargs = {'password': {'write_only': True}}
-    
-    # def create(self, validated_data):
-        
-        # validated_data['password'] = make_password(validated_data['password'])
-        # return super(user_serializer, self).create(validated_data)
+
  
-
-
 # User Serializer
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
