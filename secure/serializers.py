@@ -11,7 +11,7 @@ from django.contrib.auth.models import User
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = profile
-        fields = ('id', 'username', 'email','phone_number','confirm')
+        fields = ('id', 'username', 'email','phone_number')
 
 
 # Register Serializer
