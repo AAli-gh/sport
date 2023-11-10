@@ -22,9 +22,7 @@ urlpatterns = [
     path('login/', Login.as_view(), name='login'),
     path('sign_up2/', Register.as_view(), name='sign_up'),
     path('register/',views.user1.as_view, name ='register'),
-    path('all/',views.view_all.as_view, name ='all'), 
     path('', include(router.urls)),
-    path('token/', jwt_views.TokenObtainPairView.as_view(), name='login'),
 ]
 
 
