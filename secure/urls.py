@@ -11,16 +11,13 @@ from django.urls import path
 
 router = routers.DefaultRouter()
 
-# router.register(r'Login',Login , basename='login')
+
 router.register(r'view_all', view_all)
 router.register(r'sign_up', sign_up ,basename='sign_up')
 router.register(r'Login', Login ,basename='Login')
 
 
 urlpatterns = [
-
-    # path('sign_up/', sign_up.as_view(), name='sign_up'),
-
     path('', include(router.urls)),
 ]
 
