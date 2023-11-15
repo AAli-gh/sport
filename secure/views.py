@@ -17,8 +17,9 @@ import jwt
 import time
 from django.shortcuts import get_object_or_404, redirect
 from rest_framework import mixins, generics
+from rest_framework.exceptions import AuthenticationFailed
 
-class view_all(viewsets.ModelViewSet):   
+class view_all(mixins.ListModelMixin, viewsets.GenericViewSet):   
     queryset =  profile.objects.all()
     serializer_class = UserSerializer
     
@@ -54,17 +55,21 @@ class Login(mixins.CreateModelMixin, viewsets.GenericViewSet):
     serializer_class = AuthTokenSerializer
 
     def create(self, request, *args, **kwargs):
-        serializer = self.get_serializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        user = serializer.validated_data['user']
-        refresh = RefreshToken.for_user(user)
-        # user = request.user
-        # serialized_user = UserSerializer(user)
+        try:
+            serializer = self.get_serializer(data=request.data)
+            serializer.is_valid(raise_exception=True)
+            user = serializer.validated_data['user']
+            refresh = RefreshToken.for_user(user)
 
-        return Response({
-            # 'user info': str(serialized_user.data),
-            'refresh': str(refresh),
-            'access': str(refresh.access_token),
-        })
+            return Response({
+                'refresh': str(refresh),
+                'access': str(refresh.access_token),
+            })
 
-
+        except AuthenticationFailed as e:
+            # Handle authentication-related errors
+            return Response({'error': 'Authentication failed'}, status=status.HTTP_401_UNAUTHORIZED)
+        
+        except Exception as e:
+            # Handle generic exceptions
+            return Response({'error': 'An unexpected error occurred'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
