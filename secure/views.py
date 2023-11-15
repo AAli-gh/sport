@@ -50,10 +50,10 @@ class sign_up(mixins.CreateModelMixin, viewsets.GenericViewSet):
             return Response({"error": "An unexpected error occurred"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
 
-class Login(generics.GenericAPIView):
+class Login(mixins.CreateModelMixin, viewsets.GenericViewSet):
     serializer_class = AuthTokenSerializer
 
-    def post(self, request, *args, **kwargs):
+    def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         user = serializer.validated_data['user']
