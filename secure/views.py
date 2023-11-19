@@ -55,21 +55,20 @@ class Login(mixins.CreateModelMixin, viewsets.GenericViewSet):
     serializer_class = AuthTokenSerializer
 
     def create(self, request, *args, **kwargs):
+        
         try:
             serializer = self.get_serializer(data=request.data)
             serializer.is_valid(raise_exception=True)
             user = serializer.validated_data['user']
             refresh = RefreshToken.for_user(user)
-
             return Response({
                 'refresh': str(refresh),
                 'access': str(refresh.access_token),
             })
-
+            
         except AuthenticationFailed as e:
-            # Handle authentication-related errors
             return Response({'error': 'Authentication failed'}, status=status.HTTP_401_UNAUTHORIZED)
-        
         except Exception as e:
+        
             # Handle generic exceptions
             return Response({'error': 'An unexpected error occurred'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
