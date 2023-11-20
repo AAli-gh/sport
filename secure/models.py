@@ -20,17 +20,17 @@ password_validator = RegexValidator(
 class profile(models.Model):
     email = models.EmailField(max_length=50, null=False, unique=True , blank=False)
     username = models.CharField(max_length=200, null=False, unique=True , blank=False)
-    name = models.CharField(max_length=20, null=False , blank=False)
-    phone_number = models.CharField(validators=[phone_regex], max_length=13, blank=True)
-    def save(self, *args, **kwargs):
-        # Use regular expression to extract only the digits from the phone number
-        digits_only = re.sub(r'\D', '', self.phone_number)
-        if self.phone_number.startswith("98"):
-        # Prepend "0" to the extracted digits to remove the country code
-            digits_only = "0" + digits_only[2:]
-        formatted_number = digits_only.lstrip('0')
-        self.phone_number = formatted_number
-        super().save(*args, **kwargs)
+    # name = models.CharField(max_length=20, null=False , blank=False)
+    # phone_number = models.CharField(validators=[phone_regex], max_length=13, blank=False)
+    # def save(self, *args, **kwargs):
+    #     # Use regular expression to extract only the digits from the phone number
+    #     digits_only = re.sub(r'\D', '', self.phone_number)
+    #     if self.phone_number.startswith("98"):
+    #     # Prepend "0" to the extracted digits to remove the country code
+    #         digits_only = "0" + digits_only[2:]
+    #     formatted_number = digits_only.lstrip('0')
+    #     self.phone_number = formatted_number
+    #     super().save(*args, **kwargs)
 
     password = models.CharField(max_length=128, validators=[password_validator], null=False)
     Add_Time = models.DateTimeField(auto_now =True , editable=False)

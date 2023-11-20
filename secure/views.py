@@ -53,7 +53,7 @@ class sign_up(mixins.CreateModelMixin, viewsets.GenericViewSet):
 class Login(mixins.CreateModelMixin, viewsets.GenericViewSet):
     serializer_class = AuthTokenSerializer
     def create(self, request, *args, **kwargs):
-        # try:
+        try:
             serializer = self.get_serializer(data=request.data)
             serializer.is_valid(raise_exception=True)
             user = serializer.validated_data['user']
@@ -63,9 +63,9 @@ class Login(mixins.CreateModelMixin, viewsets.GenericViewSet):
                 'access': str(refresh.access_token),
             })
             
-        # except AuthenticationFailed as e:
-        #     return Response({'error': 'Authentication failed'}, status=status.HTTP_401_UNAUTHORIZED)
-        # except Exception as e:
+        except AuthenticationFailed as e:
+            return Response({'error': 'Authentication failed'}, status=status.HTTP_401_UNAUTHORIZED)
+        except Exception as e:
         
-        #     # Handle generic exceptions
-        #     return Response({'error': 'An unexpected error occurred'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+            # Handle generic exceptions
+            return Response({'error': 'An unexpected error occurred'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
