@@ -66,6 +66,5 @@ class Login(mixins.CreateModelMixin, viewsets.GenericViewSet):
         except AuthenticationFailed as e:
             return Response({'error': 'Authentication failed'}, status=status.HTTP_401_UNAUTHORIZED)
         except Exception as e:
-        
             # Handle generic exceptions
             return Response({'error': 'An unexpected error occurred'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
