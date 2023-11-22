@@ -18,7 +18,7 @@ from django.shortcuts import get_object_or_404, redirect
 from rest_framework import mixins, generics
 from rest_framework.exceptions import AuthenticationFailed
 from datetime import datetime
-
+import pytz
 
 class view_all(mixins.ListModelMixin, viewsets.GenericViewSet):   
     queryset =  profile.objects.all()
@@ -38,15 +38,15 @@ class sign_up(mixins.CreateModelMixin, viewsets.GenericViewSet):
      
             refresh = RefreshToken.for_user(user)
             access_token = str(refresh.access_token)
-
-            # Get the expiration time from the payload
             expiration_timestamp = refresh.access_token['exp']
-            expiration_datetime = datetime.utcfromtimestamp(expiration_timestamp)
-            current_datetime = datetime.utcnow()
+
+            tehran_timezone = pytz.timezone('Asia/Tehran')
+            expiration_datetime_utc = datetime.utcfromtimestamp(expiration_timestamp)
+            expiration_datetime_teheran = expiration_datetime_utc.replace(tzinfo=pytz.utc).astimezone(tehran_timezone)
+            expiration_time_teheran = expiration_datetime_teheran.strftime('%H:%M:%S %Z')
             token = {
                 'access': access_token,
-                'expires_at': expiration_datetime.strftime('%Y-%m-%d %H:%M:%S'),  # Include expiration time in the response
-                'current_time': current_datetime.strftime('%Y-%m-%d %H:%M:%S'),
+                'expires_at': expiration_time_teheran,
             }
 
             user.refresh_token = access_token
@@ -71,12 +71,15 @@ class Login(mixins.CreateModelMixin, viewsets.GenericViewSet):
             refresh = RefreshToken.for_user(user)
             
             expiration_timestamp = refresh.access_token['exp']
-            expiration_datetime = datetime.utcfromtimestamp(expiration_timestamp)
-            current_datetime = datetime.utcnow()
+            tehran_timezone = pytz.timezone('Asia/Tehran')
+            expiration_datetime_utc = datetime.utcfromtimestamp(expiration_timestamp)
+            expiration_datetime_teheran = expiration_datetime_utc.replace(tzinfo=pytz.utc).astimezone(tehran_timezone)
+            expiration_time_teheran = expiration_datetime_teheran.strftime('%H:%M:%S %Z')
+
             return Response({
                 'access': str(refresh.access_token),
-                'expires_at': expiration_datetime.strftime('%Y-%m-%d %H:%M:%S'), 
-                'current_time': current_datetime.strftime('%Y-%m-%d %H:%M:%S'),
+                'expires_at': expiration_time_teheran, 
+
             })
             
         except AuthenticationFailed as e:
@@ -89,16 +92,12 @@ class RefreshJWT(APIView):
     permission_classes = [IsAuthenticated]
     def get(self, request):
         try:
-            # Refresh the access token
-            refresh = RefreshToken.for_user(request.user)
-            access_token = str(refresh.access_token)
-            # Retrieve user details
+            
             user_profile = profile.objects.get(id=request.user.id)
             serialized_user = UserSerializer(user_profile).data
 
             return Response({
-                "token": access_token,
-                "user": serialized_user,
+                "data": serialized_user,
             })
         except profile.DoesNotExist:
             return Response({
