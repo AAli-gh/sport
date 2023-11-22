@@ -17,6 +17,8 @@ import time
 from django.shortcuts import get_object_or_404, redirect
 from rest_framework import mixins, generics
 from rest_framework.exceptions import AuthenticationFailed
+from datetime import datetime
+
 
 class view_all(mixins.ListModelMixin, viewsets.GenericViewSet):   
     queryset =  profile.objects.all()
@@ -33,15 +35,24 @@ class sign_up(mixins.CreateModelMixin, viewsets.GenericViewSet):
             serializer.is_valid(raise_exception=True)
             user = serializer.save()
             
+     
             refresh = RefreshToken.for_user(user)
+            access_token = str(refresh.access_token)
+
+            # Get the expiration time from the payload
+            expiration_timestamp = refresh.access_token['exp']
+            expiration_datetime = datetime.utcfromtimestamp(expiration_timestamp)
+            current_datetime = datetime.utcnow()
             token = {
-                'refresh': str(refresh),
-                'access': str(refresh.access_token),
+                'access': access_token,
+                'expires_at': expiration_datetime.strftime('%Y-%m-%d %H:%M:%S'),  # Include expiration time in the response
+                'current_time': current_datetime.strftime('%Y-%m-%d %H:%M:%S'),
             }
-            user.refresh_token = str(refresh)
+
+            user.refresh_token = access_token
             user.save()
+
             return Response({
-                "user": UserSerializer(user, context=self.get_serializer_context()).data,
                 "token": token,
             })
         except APIException as e:
@@ -58,9 +69,14 @@ class Login(mixins.CreateModelMixin, viewsets.GenericViewSet):
             serializer.is_valid(raise_exception=True)
             user = serializer.validated_data['user']
             refresh = RefreshToken.for_user(user)
+            
+            expiration_timestamp = refresh.access_token['exp']
+            expiration_datetime = datetime.utcfromtimestamp(expiration_timestamp)
+            current_datetime = datetime.utcnow()
             return Response({
-                'refresh': str(refresh),
                 'access': str(refresh.access_token),
+                'expires_at': expiration_datetime.strftime('%Y-%m-%d %H:%M:%S'), 
+                'current_time': current_datetime.strftime('%Y-%m-%d %H:%M:%S'),
             })
             
         except AuthenticationFailed as e:
@@ -68,3 +84,24 @@ class Login(mixins.CreateModelMixin, viewsets.GenericViewSet):
         except Exception as e:
             # Handle generic exceptions
             return Response({'error': 'An unexpected error occurred'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+class RefreshJWT(APIView):
+    permission_classes = [IsAuthenticated]
+    def get(self, request):
+        try:
+            # Refresh the access token
+            refresh = RefreshToken.for_user(request.user)
+            access_token = str(refresh.access_token)
+            # Retrieve user details
+            user_profile = profile.objects.get(id=request.user.id)
+            serialized_user = UserSerializer(user_profile).data
+
+            return Response({
+                "token": access_token,
+                "user": serialized_user,
+            })
+        except profile.DoesNotExist:
+            return Response({
+                "error": "User profile not found"
+            }, status=status.HTTP_404_NOT_FOUND)
+

@@ -18,6 +18,7 @@ router.register(r'Login', Login ,basename='Login')
 
 
 urlpatterns = [
+    path('refreshjwt/',RefreshJWT.as_view(), name='refreshjwt'),
     path('', include(router.urls)),
 ]
 
