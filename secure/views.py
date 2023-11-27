@@ -17,6 +17,8 @@ from rest_framework.exceptions import AuthenticationFailed
 from datetime import datetime
 import pytz
 from django.db import IntegrityError
+from django.core.cache import cache
+
 
 class view_all(mixins.ListModelMixin, viewsets.GenericViewSet):   
     queryset =  profile.objects.all()
@@ -67,24 +69,31 @@ class Login(mixins.CreateModelMixin, viewsets.GenericViewSet):
     serializer_class = LoginSerializer
     def create(self, request, *args, **kwargs):
         try:
+            rate_limit_key = f'rate_limit:{request.data.get("username")}' 
+            request_count = cache.get(rate_limit_key, 0)
+            if request_count >= 5: 
+                return Response({'error': 'Too Many Requests'}, status=status.HTTP_429_TOO_MANY_REQUESTS)
+
             serializer = self.get_serializer(data=request.data)
             serializer.is_valid(raise_exception=True)
             user = serializer.validated_data['user']
             refresh = RefreshToken.for_user(user)
-            
+
             expiration_timestamp = refresh.access_token['exp']
             tehran_timezone = pytz.timezone('Asia/Tehran')
             expiration_datetime_utc = datetime.utcfromtimestamp(expiration_timestamp)
             expiration_datetime_teheran = expiration_datetime_utc.replace(tzinfo=pytz.utc).astimezone(tehran_timezone)
             expiration_time_teheran = expiration_datetime_teheran.strftime('%H:%M:%S %Z')
 
+            # Increment the request count in the cache
+            cache.set(rate_limit_key, request_count + 1, 60)  # 60-second window, adjust as needed
+
             return Response({
                 'access': str(refresh.access_token),
-                'expires_at': expiration_time_teheran, 
-
+                'expires_at': expiration_time_teheran,
             })
         except ObjectDoesNotExist:
-            raise Http404("User profile not found")  # Let Django handle 404
+            raise Http404("User profile not found")
         except AuthenticationFailed:
             return Response({'error': 'Invalid credentials'}, status=status.HTTP_401_UNAUTHORIZED)
         except serializers.ValidationError as e:
@@ -92,8 +101,7 @@ class Login(mixins.CreateModelMixin, viewsets.GenericViewSet):
         except Exception as e:
             return Response({'error': 'An unexpected error occurred'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
-
-class getuser(APIView):
+class Getuser(APIView):
     permission_classes = [IsAuthenticated]
     def get(self, request):
         try:
@@ -107,3 +115,5 @@ class getuser(APIView):
             return Response({
                 "error": "User profile not found"
             }, status=status.HTTP_404_NOT_FOUND)
+        except Exception as e:
+            return Response({'error': 'An unexpected error occurred'})

@@ -17,8 +17,9 @@ router.register(r'sign_up', sign_up ,basename='sign_up')
 router.register(r'Login', Login ,basename='Login')
 
 
+
 urlpatterns = [
-    path('refreshjwt/',getuser.as_view(), name='refreshjwt'),
+    path('Getuser/',Getuser.as_view(), name='Getuser'),
     path('', include(router.urls)),
 ]
 
