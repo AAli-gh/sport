@@ -16,6 +16,7 @@ from rest_framework import mixins, generics
 from rest_framework.exceptions import AuthenticationFailed
 from datetime import datetime
 import pytz
+from django.db import IntegrityError
 
 class view_all(mixins.ListModelMixin, viewsets.GenericViewSet):   
     queryset =  profile.objects.all()
@@ -54,6 +55,8 @@ class sign_up(mixins.CreateModelMixin, viewsets.GenericViewSet):
             })
         except APIException as e:
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+        except IntegrityError as e:
+            return Response({"error":"IntegrityError occurred !!"})
         except Exception as e:
             return Response({"error": "An unexpected error occurred"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
