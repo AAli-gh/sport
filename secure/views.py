@@ -1,20 +1,17 @@
 from rest_framework.response import Response
 from rest_framework import viewsets
 from .models import profile
-from rest_framework.mixins import CreateModelMixin 
 from rest_framework_simplejwt.tokens import RefreshToken
-from rest_framework.generics import GenericAPIView
-from django.contrib.auth import get_user_model
-from rest_framework.viewsets import GenericViewSet
-from rest_framework.authtoken.serializers import AuthTokenSerializer
-from .serializers import UserSerializer, RegisterSerializer
+from .serializers import UserSerializer, RegisterSerializer,LoginSerializer
 from rest_framework.exceptions import APIException
-from rest_framework import generics, permissions, status
+from rest_framework import  permissions, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.views import APIView
 from django.core.mail import send_mail 
+from django.http import Http404
 import time
-from django.shortcuts import get_object_or_404, redirect
+from rest_framework import serializers
+from django.core.exceptions import ObjectDoesNotExist
 from rest_framework import mixins, generics
 from rest_framework.exceptions import AuthenticationFailed
 from datetime import datetime
@@ -61,8 +58,10 @@ class sign_up(mixins.CreateModelMixin, viewsets.GenericViewSet):
             return Response({"error": "An unexpected error occurred"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
 
+    
+          
 class Login(mixins.CreateModelMixin, viewsets.GenericViewSet):
-    serializer_class = AuthTokenSerializer
+    serializer_class = LoginSerializer
     def create(self, request, *args, **kwargs):
         try:
             serializer = self.get_serializer(data=request.data)
@@ -81,18 +80,20 @@ class Login(mixins.CreateModelMixin, viewsets.GenericViewSet):
                 'expires_at': expiration_time_teheran, 
 
             })
-            
-        except AuthenticationFailed as e:
-            return Response({'error': 'Authentication failed'}, status=status.HTTP_401_UNAUTHORIZED)
+        except ObjectDoesNotExist:
+            raise Http404("User profile not found")  # Let Django handle 404
+        except AuthenticationFailed:
+            return Response({'error': 'Invalid credentials'}, status=status.HTTP_401_UNAUTHORIZED)
+        except serializers.ValidationError as e:
+            return Response({'error': 'Bad Request', 'details': str(e)}, status=status.HTTP_400_BAD_REQUEST)
         except Exception as e:
-            # Handle generic exceptions
             return Response({'error': 'An unexpected error occurred'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
-class RefreshJWT(APIView):
+
+class getuser(APIView):
     permission_classes = [IsAuthenticated]
     def get(self, request):
         try:
-            
             user_profile = profile.objects.get(id=request.user.id)
             serialized_user = UserSerializer(user_profile).data
 
@@ -103,4 +104,3 @@ class RefreshJWT(APIView):
             return Response({
                 "error": "User profile not found"
             }, status=status.HTTP_404_NOT_FOUND)
-

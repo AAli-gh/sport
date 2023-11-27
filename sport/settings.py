@@ -61,6 +61,7 @@ REST_FRAMEWORK = {
     ],
 }
 
+
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=120),
     'SLIDING_TOKEN_REFRESH_LIFETIME': timedelta(days=1),
@@ -95,14 +96,11 @@ WSGI_APPLICATION = 'sport.wsgi.application'
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 DATABASES = {
-   'default': {
-       'ENGINE': 'django.db.backends.mysql',
-       'NAME': 'vigilant_northcutt',
-       'USER': 'root',
-       'PASSWORD': 'A4YvHT3DKAT2AEROcACgzTYv',
-       'HOST': 'gina.iran.liara.ir',
-       'PORT': '31066',
-   }
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
+    }
+
 }
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators

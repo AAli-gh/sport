@@ -19,7 +19,7 @@ password_validator = RegexValidator(
 
 class profile(models.Model):
     email = models.EmailField(max_length=50, null=False, unique=True , blank=False)
-    username = models.CharField(max_length=200, null=False, unique=True , blank=False)
+    username = models.CharField(max_length=200, null=False, unique=True , blank=False) 
     # name = models.CharField(max_length=20, null=False , blank=False)
     # phone_number = models.CharField(validators=[phone_regex], max_length=13, blank=False)
     # def save(self, *args, **kwargs):
@@ -32,7 +32,7 @@ class profile(models.Model):
     #     self.phone_number = formatted_number
     #     super().save(*args, **kwargs)
 
-    password = models.CharField(max_length=128, validators=[password_validator], null=False)
+    password = models.CharField(max_length=128,  null=False)#validators=[password_validator],
     Add_Time = models.DateTimeField(auto_now =True , editable=False)
     
 

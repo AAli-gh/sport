@@ -29,12 +29,17 @@ class RegisterSerializer(serializers.ModelSerializer):
         
 
 class LoginSerializer(serializers.Serializer):
-    username = serializers.CharField()
+    username = serializers.CharField() 
     password = serializers.CharField()
 
-    def create(self, data):
-        user = authenticate(**data)
+    def validate(self, data):
+        username = data.get('username')
+        password = data.get('password')
+
+        user = authenticate(self.context['request'], username=username, password=password)
+
         if user and user.is_active:
-            return user
-        raise serializers.ValidationError("Incorrect Username or Password")
+            data['user'] = user
+            return data
+        raise serializers.ValidationError("Incorrect username or password")
 
