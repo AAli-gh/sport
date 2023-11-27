@@ -85,8 +85,8 @@ class Login(mixins.CreateModelMixin, viewsets.GenericViewSet):
             expiration_datetime_teheran = expiration_datetime_utc.replace(tzinfo=pytz.utc).astimezone(tehran_timezone)
             expiration_time_teheran = expiration_datetime_teheran.strftime('%H:%M:%S %Z')
 
-            # Increment the request count in the cache
-            cache.set(rate_limit_key, request_count + 1, 60)  # 60-second window, adjust as needed
+            
+            cache.set(rate_limit_key, request_count + 1, 160)  
 
             return Response({
                 'access': str(refresh.access_token),
