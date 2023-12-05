@@ -1,11 +1,11 @@
 from rest_framework.response import Response
 from rest_framework import viewsets
-from .models import profile
+from .models import profile ,Ticket
 from rest_framework_simplejwt.tokens import RefreshToken
-from .serializers import UserSerializer, RegisterSerializer,LoginSerializer
+from .serializers import UserSerializer, RegisterSerializer,LoginSerializer ,TicketSerializers
 from rest_framework.exceptions import APIException
 from rest_framework import  permissions, status
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import IsAuthenticated,IsAdminUser
 from rest_framework.views import APIView
 from django.core.mail import send_mail 
 from django.http import Http404
@@ -18,6 +18,7 @@ from datetime import datetime
 import pytz
 from django.db import IntegrityError
 from django.core.cache import cache
+
 
 
 class view_all(mixins.ListModelMixin, viewsets.GenericViewSet):   
@@ -117,3 +118,71 @@ class Getuser(APIView):
             }, status=status.HTTP_404_NOT_FOUND)
         except Exception as e:
             return Response({'error': 'An unexpected error occurred'})
+        
+        
+
+class TicketShop(mixins.CreateModelMixin, viewsets.GenericViewSet):
+    permission_classes = [IsAdminUser]
+    queryset = Ticket.objects.all()
+    serializer_class = TicketSerializers
+
+    def create(self, request, *args, **kwargs):
+        day_name = request.data.get('day_name')
+        gender = request.data.get('gender')
+
+        # Check if the provided day_name and gender combination is valid
+        if not self.is_valid_combination(day_name, gender):
+            return Response({"error": "Invalid combination of day_name and gender"}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Check if a ticket with the given day_name and gender already exists
+        existing_ticket = Ticket.objects.filter(day_name=day_name, gender=gender).first()
+
+        if existing_ticket:
+            # If it exists, update the existing ticket
+            serializer = self.get_serializer(existing_ticket, data=request.data)
+        else:
+            # If it doesn't exist, create a new ticket
+            serializer = self.get_serializer(data=request.data)
+
+        try:
+            serializer.is_valid(raise_exception=True)
+            serializer.save()
+
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        except IntegrityError as e:
+            return Response({"error":"IntegrityError occurred !!"})
+        
+        except serializers.ValidationError as e:
+            return Response({"error": f"Validation error: {str(e.detail)}"}, status=status.HTTP_400_BAD_REQUEST)
+        
+        except Exception as e:
+            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+
+    def is_valid_combination(self, day_name, gender):
+        # Define valid combinations based on your requirements
+        valid_combinations = {
+            'شنبه': 'M',
+            'دوشنبه': 'M',
+            'چهارشنبه': 'M',
+            'یکشنبه': 'F',
+            'سه شنبه': 'F',
+            'پنج شنبه': 'F',
+            'جمعه': 'MF',
+        }
+        return gender in valid_combinations.get(day_name, '')
+        
+
+class ticketshop_get(mixins.ListModelMixin, viewsets.GenericViewSet): 
+
+    queryset= Ticket.objects.all()
+    serializer_class = TicketSerializers
+    def list(self, request, *args, **kwargs):
+        try:
+            # Your existing logic for listing tickets
+            queryset = self.filter_queryset(self.get_queryset())
+            serializer = self.get_serializer(queryset, many=True)
+            return Response(serializer.data)
+
+        except Exception as e:
+            return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)

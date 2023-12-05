@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import profile 
+from .models import profile ,Ticket
 from django.contrib.auth.hashers import make_password
 from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
@@ -43,3 +43,17 @@ class LoginSerializer(serializers.Serializer):
             return data
         raise serializers.ValidationError("Incorrect username or password")
 
+class TicketSerializers(serializers.ModelSerializer):
+    class Meta:
+        model =  Ticket
+        fields = ('day_name', 'gender', 'Pool_price', 'Massage_price', 'quantity', 'start_time', 'end_time')
+    
+    def to_representation(self, instance):
+        representation = super().to_representation(instance)
+        quantity = representation.get('quantity', 0)
+
+        # Modify the output based on the quantity value
+        representation['is_sold_out'] = quantity == 0
+        representation['availability_status'] = 'Sold Out' if quantity == 0 else 'Available'
+
+        return representation

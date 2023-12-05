@@ -15,7 +15,8 @@ router = routers.DefaultRouter()
 router.register(r'view_all', view_all)
 router.register(r'sign_up', sign_up ,basename='sign_up')
 router.register(r'Login', Login ,basename='Login')
-
+router.register(r'TicketShop',TicketShop ,basename='TicketShop')
+router.register(r'ticketshop_get',ticketshop_get ,basename='ticketshop_get')
 
 
 urlpatterns = [

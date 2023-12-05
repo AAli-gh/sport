@@ -38,3 +38,38 @@ class profile(models.Model):
 
     def __str__(self):
         return self.username
+
+
+class Ticket(models.Model):
+    GENDER_CHOICES = (
+        ('M', 'Male'),
+        ('F', 'Female'),
+    )
+    Shanbe = 'شنبه'
+    yekshanbeh= 'یکشنبه'
+    doshanbeh = 'دوشنبه'
+    seshanbe = 'سه شنبه'
+    charshanbeh = 'چهارشنبه'
+    pangshanbeh = 'پنج شنبه'
+    jome = 'جمعه'
+
+    DAY_CHOICES = [
+        (Shanbe, 'شنبه'),
+        (yekshanbeh, 'یکشنبه'),
+        (doshanbeh, 'دوشنبه'),
+        (seshanbe, 'سه شنبه'),
+        (charshanbeh,  'چهارشنبه'),
+        (pangshanbeh, 'پنج شنبه'),
+        (jome, 'جمعه'),
+    ]
+    day_name = models.CharField(max_length=20, choices=DAY_CHOICES)
+    gender = models.CharField(max_length=1, choices=GENDER_CHOICES)
+    Pool_price = models.PositiveBigIntegerField()
+    Massage_price = models.PositiveBigIntegerField()
+    quantity = models.PositiveIntegerField(default=0)
+    start_time = models.CharField(max_length=2)
+    end_time = models.CharField(max_length=2)
+    
+    class Meta:
+        unique_together = (("day_name","gender"),)
+
