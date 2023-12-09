@@ -98,11 +98,11 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATABASES = {
    'default': {
        'ENGINE': 'django.db.backends.mysql',
-       'NAME': 'vigilant_northcutt',
+       'NAME': 'great_ishizaka',
        'USER': 'root',
-       'PASSWORD': 'A4YvHT3DKAT2AEROcACgzTYv',
-       'HOST': 'gina.iran.liara.ir',
-       'PORT': '31066',
+       'PASSWORD': 'UGzJonNnZMePWj62UY2XiaXw',
+       'HOST': 'alfie.iran.liara.ir',
+       'PORT': '34706',
    }
 }
 # Password validation
@@ -148,7 +148,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",  # Your front-end application's address
+    "http://localhost:3001",
+    "http://localhost:3000",
     "https://django-sport.iran.liara.run",
 ]
 CORS_ALLOW_CREDENTIALS = True

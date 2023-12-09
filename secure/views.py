@@ -18,7 +18,7 @@ from datetime import datetime
 import pytz
 from django.db import IntegrityError
 from django.core.cache import cache
-
+from datetime import date
 
 
 class view_all(mixins.ListModelMixin, viewsets.GenericViewSet):   
@@ -120,7 +120,7 @@ class Getuser(APIView):
             return Response({'error': 'An unexpected error occurred'})
         
         
-
+#اگه تعداد صفر بود بزنه ترو
 class TicketShop(mixins.CreateModelMixin, viewsets.GenericViewSet):
     permission_classes = [IsAdminUser]
     queryset = Ticket.objects.all()
@@ -172,6 +172,10 @@ class TicketShop(mixins.CreateModelMixin, viewsets.GenericViewSet):
         }
         return gender in valid_combinations.get(day_name, '')
         
+
+
+
+
 
 class ticketshop_get(mixins.ListModelMixin, viewsets.GenericViewSet): 
 
