@@ -94,17 +94,36 @@ WSGI_APPLICATION = 'sport.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
+import sys
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATABASES = {
-   'default': {
-       'ENGINE': 'django.db.backends.mysql',
-       'NAME': 'great_ishizaka',
-       'USER': 'root',
-       'PASSWORD': 'UGzJonNnZMePWj62UY2XiaXw',
-       'HOST': 'alfie.iran.liara.ir',
-       'PORT': '34706',
-   }
-}
+
+USE_SQLITE = os.environ.get('USE_SQLITE', 'false').lower() == 'true' or 'test' in sys.argv
+
+try:
+    import MySQLdb  # noqa
+    has_mysql = True
+except ImportError:
+    has_mysql = False
+
+if USE_SQLITE or not has_mysql:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': os.path.join(Path(__file__).resolve().parent.parent, 'db.sqlite3'),
+        }
+    }
+else:
+    DATABASES = {
+       'default': {
+           'ENGINE': 'django.db.backends.mysql',
+           'NAME': 'great_ishizaka',
+           'USER': 'root',
+           'PASSWORD': 'UGzJonNnZMePWj62UY2XiaXw',
+           'HOST': 'alfie.iran.liara.ir',
+           'PORT': '34706',
+       }
+    }
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators
 

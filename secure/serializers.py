@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import profile ,Ticket
+from .models import profile, Ticket, Exercise, WorkoutProgram, Article, Reservation
 from django.contrib.auth.hashers import make_password
 from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
@@ -57,3 +57,29 @@ class TicketSerializers(serializers.ModelSerializer):
         representation['availability_status'] = 'Sold Out' if quantity == 0 else 'Available'
 
         return representation
+
+
+class ExerciseSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Exercise
+        fields = '__all__'
+
+
+class WorkoutProgramSerializer(serializers.ModelSerializer):
+    exercises_detail = ExerciseSerializer(source='exercises', many=True, read_only=True)
+
+    class Meta:
+        model = WorkoutProgram
+        fields = '__all__'
+
+
+class ArticleSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Article
+        fields = '__all__'
+
+
+class ReservationSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Reservation
+        fields = '__all__'

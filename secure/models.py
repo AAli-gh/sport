@@ -5,7 +5,7 @@ import re
 
 
 phone_regex = RegexValidator(
-    regex="^(?:(?:\+|00)98|0)?9\d{9}$",
+    regex=r"^(?:(?:\+|00)98|0)?9\d{9}$",
     message="Please enter a valid Iranian phone number."
 )
 
@@ -73,3 +73,58 @@ class Ticket(models.Model):
     class Meta:
         unique_together = (("day_name","gender"),)
 
+
+class Exercise(models.Model):
+    title = models.CharField(max_length=200)
+    target_muscle = models.CharField(max_length=100)
+    description = models.TextField()
+    correct_form_guide = models.TextField()
+    video_url = models.URLField(blank=True, null=True)
+    image_url = models.URLField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title
+
+
+class WorkoutProgram(models.Model):
+    title = models.CharField(max_length=200)
+    goal = models.CharField(max_length=200)
+    description = models.TextField()
+    difficulty_level = models.CharField(max_length=50, choices=[
+        ('Beginner', 'مبتدی'),
+        ('Intermediate', 'متوسط'),
+        ('Advanced', 'پیشرفته'),
+    ], default='Beginner')
+    exercises = models.ManyToManyField(Exercise, related_name='workout_programs', blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title
+
+
+class Article(models.Model):
+    title = models.CharField(max_length=200)
+    content = models.TextField()
+    author = models.CharField(max_length=100, default='ادمین')
+    category = models.CharField(max_length=100, default='ورزشی')
+    image_url = models.URLField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title
+
+
+class Reservation(models.Model):
+    user_profile = models.ForeignKey(profile, on_delete=models.CASCADE, related_name='reservations')
+    ticket = models.ForeignKey(Ticket, on_delete=models.CASCADE, related_name='reservations')
+    reserved_at = models.DateTimeField(auto_now_add=True)
+    include_massage = models.BooleanField(default=False)
+    status = models.CharField(max_length=20, choices=[
+        ('Confirmed', 'تایید شده'),
+        ('Cancelled', 'لغو شده'),
+        ('Pending', 'در انتظار'),
+    ], default='Confirmed')
+
+    def __str__(self):
+        return f"Reservation {self.id} for {self.user_profile.username}"
