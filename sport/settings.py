@@ -94,17 +94,27 @@ WSGI_APPLICATION = 'sport.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATABASES = {
-   'default': {
-       'ENGINE': 'django.db.backends.mysql',
-       'NAME': 'great_ishizaka',
-       'USER': 'root',
-       'PASSWORD': 'UGzJonNnZMePWj62UY2XiaXw',
-       'HOST': 'alfie.iran.liara.ir',
-       'PORT': '34706',
-   }
-}
+BASE_DIR = Path(__file__).resolve().parent.parent
+USE_SQLITE = os.getenv('USE_SQLITE', 'false').lower() in ('true', '1', 'yes')
+
+if USE_SQLITE:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
+else:
+    DATABASES = {
+       'default': {
+           'ENGINE': 'django.db.backends.mysql',
+           'NAME': 'great_ishizaka',
+           'USER': 'root',
+           'PASSWORD': 'UGzJonNnZMePWj62UY2XiaXw',
+           'HOST': 'alfie.iran.liara.ir',
+           'PORT': '34706',
+       }
+    }
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators
 
