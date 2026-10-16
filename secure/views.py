@@ -1,8 +1,11 @@
 from rest_framework.response import Response
 from rest_framework import viewsets
-from .models import profile ,Ticket
+from .models import profile, Ticket, Exercise, WorkoutProgram, Article, Reservation
 from rest_framework_simplejwt.tokens import RefreshToken
-from .serializers import UserSerializer, RegisterSerializer,LoginSerializer ,TicketSerializers
+from .serializers import (
+    UserSerializer, RegisterSerializer, LoginSerializer, TicketSerializers,
+    ExerciseSerializer, WorkoutProgramSerializer, ArticleSerializer, ReservationSerializer
+)
 from rest_framework.exceptions import APIException
 from rest_framework import  permissions, status
 from rest_framework.permissions import IsAuthenticated,IsAdminUser
@@ -190,3 +193,23 @@ class ticketshop_get(mixins.ListModelMixin, viewsets.GenericViewSet):
 
         except Exception as e:
             return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
+class ExerciseViewSet(viewsets.ModelViewSet):
+    queryset = Exercise.objects.all()
+    serializer_class = ExerciseSerializer
+
+
+class WorkoutProgramViewSet(viewsets.ModelViewSet):
+    queryset = WorkoutProgram.objects.all()
+    serializer_class = WorkoutProgramSerializer
+
+
+class ArticleViewSet(viewsets.ModelViewSet):
+    queryset = Article.objects.all()
+    serializer_class = ArticleSerializer
+
+
+class ReservationViewSet(viewsets.ModelViewSet):
+    queryset = Reservation.objects.all()
+    serializer_class = ReservationSerializer

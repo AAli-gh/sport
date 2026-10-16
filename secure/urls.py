@@ -17,6 +17,10 @@ router.register(r'sign_up', sign_up ,basename='sign_up')
 router.register(r'Login', Login ,basename='Login')
 router.register(r'TicketShop',TicketShop ,basename='TicketShop')
 router.register(r'ticketshop_get',ticketshop_get ,basename='ticketshop_get')
+router.register(r'exercises', ExerciseViewSet, basename='exercises')
+router.register(r'workout_programs', WorkoutProgramViewSet, basename='workout_programs')
+router.register(r'articles', ArticleViewSet, basename='articles')
+router.register(r'reservations', ReservationViewSet, basename='reservations')
 
 
 urlpatterns = [
