@@ -51,7 +51,6 @@ class MembershipPlanAdmin(admin.ModelAdmin):
     list_editable = ("price", "is_featured", "is_active", "sort_order")
     list_filter = ("is_active", "is_featured")
     search_fields = ("name", "slug")
-    prepopulated_fields = {"slug": ("name",)}
 
 
 @admin.register(MembershipRequest)
