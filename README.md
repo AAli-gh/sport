@@ -44,10 +44,50 @@ Open `http://127.0.0.1:8000/`. The project reads environment variables from `.en
 
 The current content is demo content for a sample club named **فیت‌زون / FITZONE**. Before using it for a real gym, update the sample address, phone number, opening hours, trainer names, membership prices and social links in `templates/home/index.html`.
 
-The contact form is intentionally a front-end demo and does not persist or send submissions yet. Connect it to a Django view/API or a messaging service before accepting real enquiries.
+The public contact form submits to the Django contact API. Member registration, JWT login, membership requests and the member dashboard are connected to the new club API when the backend is deployed and the API URL is configured.
 
 Images are loaded from Unsplash and the font/icon libraries are loaded from public CDNs, so those assets require an internet connection.
 
 ## Existing backend
 
 The existing endpoints remain under `/api/secure/` and Django Admin remains under `/admin/`.
+
+## Club membership system
+
+The `club` Django app adds the member and management backend without removing the legacy `secure` API.
+
+### API routes
+
+- `GET /api/club/public/overview/` — active plans, trainers and training programs
+- `POST /api/club/auth/register/` — create a member account and profile
+- `POST /api/club/auth/token/` — JWT login using username and password
+- `POST /api/club/auth/token/refresh/` — refresh an access token
+- `GET /api/club/auth/me/` — current member profile (JWT required)
+- `GET /api/club/my/` — current member memberships and requests (JWT required)
+- `POST /api/club/membership-requests/` — request a plan (JWT required)
+- `POST /api/club/contact/` — public contact form
+- `GET /api/club/admin/summary/` — staff-only dashboard summary
+- `/admin/` — Django management panel
+
+### First-time setup
+
+1. Copy `.env.example` to `.env` and set a new `DJANGO_SECRET_KEY`.
+2. Install dependencies: `python -m pip install -r requirements.txt`.
+3. Apply migrations: `python manage.py migrate`.
+4. Create an administrator: `python manage.py createsuperuser`.
+5. Start Django: `python manage.py runserver`.
+6. Sign in at `/admin/` and create membership plans, trainers and training programs. Only active records appear on the public landing page.
+
+The admin can approve membership requests using **تأیید درخواست و ایجاد اشتراک**. Approval creates an active membership whose period is calculated from the selected plan.
+
+### Deployment and GitHub Pages
+
+GitHub Pages serves the static frontend only. Django must run on a separate Python host. The landing page currently uses `https://django-sport.iran.liara.run/api/club` as its default API base. Update `SPORT_API_BASE` in the script in both `index.html` and `templates/home/index.html` when the backend uses another domain.
+
+Set `CORS_ALLOWED_ORIGINS` to include `https://aali-gh.github.io`. Set `DJANGO_ALLOWED_HOSTS` to the backend host, and configure `DB_ENGINE`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST` and `DB_PORT` for the production database.
+
+The frontend stores access and refresh tokens in browser session storage. Payment processing, SMS OTP and automatic renewals are not included yet; staff activate requested memberships through Django Admin.
+
+### Tests
+
+Run `python manage.py test club`. Tests cover public data, member registration, password hashing, authenticated membership requests and public contact submissions.
