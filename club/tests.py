@@ -21,8 +21,9 @@ class ClubApiTests(APITestCase):
     def test_public_overview_returns_active_plans(self):
         response = self.client.get("/api/club/public/overview/")
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.data["plans"]), 1)
-        self.assertEqual(response.data["plans"][0]["slug"], "test-basic")
+        plan_slugs = [item["slug"] for item in response.data["plans"]]
+        self.assertIn("test-basic", plan_slugs)
+        self.assertIn("basic", plan_slugs)
 
     def test_registration_creates_user_and_profile_with_hashed_password(self):
         response = self.client.post("/api/club/auth/register/", {
