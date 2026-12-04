@@ -118,3 +118,6 @@ The updated website uses illustrative fitness photography from Unsplash. The pho
 - [Sergio Kian — gym exercise and recovery](https://unsplash.com/photos/a-group-of-people-doing-exercises-in-a-gym-F2vHthxp2dE)
 - [Land O'Lakes, Inc. — strength training](https://unsplash.com/photos/woman-lifting-weights-in-a-gym-IYLLF511aOY)
 - [Rodrigo Rodrigues — weight training](https://unsplash.com/photos/woman-lifting-heavy-weights-in-a-gym-SMWRje9f4uk)
+
+
+The gym and training photographs were refreshed using direct Pexels CDN image URLs. They are illustrative stock images, not photos of the actual club.
