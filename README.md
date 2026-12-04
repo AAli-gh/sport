@@ -31,12 +31,14 @@ python -m venv .venv
 source .venv/bin/activate
 
 python -m pip install -r requirements.txt
+# Copy .env.example to .env, then set your own DJANGO_SECRET_KEY.
+python manage.py migrate
 python manage.py runserver
 ```
 
-Open `http://127.0.0.1:8000/`.
+Open `http://127.0.0.1:8000/`. The project reads environment variables from `.env` when that file exists. SQLite is the local default. For a MySQL deployment, set `DB_ENGINE=django.db.backends.mysql` and provide `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST` and `DB_PORT` as environment variables in the hosting dashboard. Also set `DJANGO_DEBUG=False`, a new `DJANGO_SECRET_KEY`, and the correct comma-separated `DJANGO_ALLOWED_HOSTS` value for the deployed domain.
 
-The existing project settings currently reference an external MySQL database. Configure database access and Django environment-specific settings for your own environment before running database-dependent features or deploying.
+**Security:** the older repository revision contained credentials in source code. Those values have been removed from the current settings file, but they remain in Git history. Rotate the database password and Django secret immediately, update deployment environment variables, and consider rewriting repository history to purge the old values. Do not reuse the exposed credentials.
 
 ## Customize before publishing
 
