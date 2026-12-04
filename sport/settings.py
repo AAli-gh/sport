@@ -77,7 +77,7 @@ ROOT_URLCONF = 'sport.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],
+        'DIRS': [Path(__file__).resolve().parent.parent / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
