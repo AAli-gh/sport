@@ -11,7 +11,7 @@ class ClubApiTests(APITestCase):
     def setUp(self):
         self.plan = MembershipPlan.objects.create(
             name="پلن پایه",
-            slug="basic",
+            slug="test-basic",
             description="عضویت آزمایشی",
             duration_days=30,
             price="1200000",
@@ -22,7 +22,7 @@ class ClubApiTests(APITestCase):
         response = self.client.get("/api/club/public/overview/")
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(len(response.data["plans"]), 1)
-        self.assertEqual(response.data["plans"][0]["slug"], "basic")
+        self.assertEqual(response.data["plans"][0]["slug"], "test-basic")
 
     def test_registration_creates_user_and_profile_with_hashed_password(self):
         response = self.client.post("/api/club/auth/register/", {
