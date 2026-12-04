@@ -153,6 +153,7 @@
     programs.forEach(program => {
       const card = document.createElement("article");
       card.className = "content-card";
+      card.dataset.category = program.category || "all";
       const img = document.createElement("img");
       img.loading = "lazy";
       img.src = imageUrl(program.image_url, "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=80");
@@ -308,7 +309,9 @@
           body: JSON.stringify({username: data.get("username"), password: data.get("password")})
         });
         saveTokens(result);
-        location.href = "dashboard.html";
+        const next = new URLSearchParams(location.search).get("next");
+        const safeNext = ["dashboard.html", "admin-dashboard.html"].includes(next) ? next : "dashboard.html";
+        location.href = safeNext;
       } catch (error) {
         showFormMessage(form, error.message, true);
       } finally {
@@ -451,7 +454,8 @@
           }, true);
           requestForm.reset();
           showFormMessage(requestForm, "درخواست شما ثبت شد و پس از بررسی باشگاه در پنل نمایش داده می‌شود.", false);
-          await setupMemberDashboard();
+          showFormMessage(requestForm, "درخواست ثبت شد. صفحه برای نمایش وضعیت جدید به‌روزرسانی می‌شود.", false);
+          window.setTimeout(() => location.reload(), 700);
         } catch (error) {
           showFormMessage(requestForm, error.message, true);
         } finally {
