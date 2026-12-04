@@ -384,9 +384,12 @@
     rows.forEach(row => {
       const item = document.createElement("div");
       item.className = "dashboard-row";
-      addText(item, "strong", type === "membership" ? (row.plan && row.plan.name) : row.plan_name);
+      const info = document.createElement("div");
+      info.className = "dashboard-row-info";
+      addText(info, "strong", type === "membership" ? (row.plan && row.plan.name) : row.plan_name);
+      addText(info, "small", type === "membership" ? ("پایان اعتبار: " + (row.ends_on || "در انتظار تأیید")) : ("تاریخ درخواست: " + (row.created_at || "—")));
+      item.appendChild(info);
       addText(item, "span", type === "membership" ? (row.status_display || row.status) : row.status_display, "status");
-      addText(item, "small", type === "membership" ? ("پایان اعتبار: " + (row.ends_on || "در انتظار تأیید")) : ("تاریخ درخواست: " + (row.created_at || "—")), "muted");
       target.appendChild(item);
     });
   }
@@ -409,6 +412,7 @@
       if ($("#memberGreeting")) $("#memberGreeting").textContent = "خوش آمدی، " + fullName;
       if ($("#memberAvatar")) $("#memberAvatar").textContent = (fullName.trim()[0] || "م").toUpperCase();
       if ($("#memberEmail")) $("#memberEmail").textContent = me.user.email;
+      if ($("#memberFullName")) $("#memberFullName").value = fullName;
       if ($("#memberPhone")) $("#memberPhone").value = me.profile.phone || "";
       if ($("#membershipCount")) $("#membershipCount").textContent = Number(data.memberships.length).toLocaleString("fa-IR");
       if ($("#requestCount")) $("#requestCount").textContent = Number(data.requests.length).toLocaleString("fa-IR");
