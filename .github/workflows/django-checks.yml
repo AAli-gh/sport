@@ -36,8 +36,22 @@ jobs:
           node --check assets/js/site.js
           python - <<'PY'
           from pathlib import Path
-          for file in ["index.html", "templates/home/index.html"]:
+          public_pages = [
+              "index.html", "about.html", "programs.html", "trainers.html",
+              "membership.html", "contact.html", "login.html", "register.html",
+              "dashboard.html", "admin-dashboard.html", "404.html",
+          ]
+          for file in public_pages:
               text = Path(file).read_text(encoding="utf-8")
-              assert "site.css" in text, f"Missing stylesheet reference in {file}"
-              assert "site.js" in text, f"Missing JavaScript reference in {file}"
+              assert '<html lang="fa" dir="rtl">' in text, f"RTL/Persian markup missing in {file}"
+              assert "assets/css/site.css" in text, f"Missing stylesheet reference in {file}"
+              if file != "404.html":
+                  assert "assets/js/site.js" in text, f"Missing application script in {file}"
+                  assert "assets/js/config.js" in text, f"Missing API config in {file}"
+          template = Path("templates/home/index.html").read_text(encoding="utf-8")
+          assert "{% static 'css/site.css' %}" in template
+          assert "{% static 'js/site.js' %}" in template
+          css = Path("assets/css/site.css").read_text(encoding="utf-8")
+          assert css.count("{") == css.count("}"), "CSS block braces are unbalanced"
+          assert css.count("(") == css.count(")"), "CSS parentheses are unbalanced"
           PY
