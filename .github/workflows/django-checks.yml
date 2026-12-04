@@ -33,17 +33,11 @@ jobs:
       - name: Check inline frontend JavaScript syntax
         run: |
           node --version
-          node - <<'NODE'
-          const fs = require('fs');
-          for (const file of ['index.html', 'templates/home/index.html']) {
-            const html = fs.readFileSync(file, 'utf8');
-            const openTag = '<script>';
-            const closeTag = '</script>';
-            const start = html.indexOf(openTag);
-            const end = html.indexOf(closeTag, start + openTag.length);
-            if (start < 0 || end < 0) throw new Error('Inline script not found in ' + file);
-            const temp = '/tmp/' + file.replace(/[^a-z0-9]/gi, '_') + '.js';
-            fs.writeFileSync(temp, html.slice(start + openTag.length, end));
-            require('child_process').execFileSync('node', ['--check', temp], {stdio: 'inherit'});
-          }
-          NODE
+          node --check assets/js/site.js
+          python - <<'PY'
+          from pathlib import Path
+          for file in ["index.html", "templates/home/index.html"]:
+              text = Path(file).read_text(encoding="utf-8")
+              assert "site.css" in text, f"Missing stylesheet reference in {file}"
+              assert "site.js" in text, f"Missing JavaScript reference in {file}"
+          PY
