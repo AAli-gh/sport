@@ -110,14 +110,10 @@ Run `python manage.py test club`. Tests cover public data, member registration, 
 
 ## Image credits
 
-The updated website uses illustrative fitness photography from Unsplash. The photos are examples, not pictures of the actual club premises or confirmed staff. Replace them with real club photos before presenting the website as a tour of the physical location.
+The website uses illustrative stock photographs served from the Pexels image CDN. They are not photographs of the actual club premises or confirmed staff. Replace them with real club photos before presenting the website as a tour of the physical location.
 
-- [Palak Pitroda — modern gym interior](https://unsplash.com/photos/modern-gym-with-treadmills-and-exercise-equipment-M60S0E3XuM8)
-- [Vitaly Gariev — trainer coaching a lifter](https://unsplash.com/photos/man-teaching-woman-weightlifting-in-gym-KcEoH5nbdOU)
-- [Samuel Girven — dumbbell training](https://unsplash.com/photos/a-man-working-out-with-dumbs-in-a-gym-uYi2jyRpXDI)
-- [Sergio Kian — gym exercise and recovery](https://unsplash.com/photos/a-group-of-people-doing-exercises-in-a-gym-F2vHthxp2dE)
-- [Land O'Lakes, Inc. — strength training](https://unsplash.com/photos/woman-lifting-weights-in-a-gym-IYLLF511aOY)
-- [Rodrigo Rodrigues — weight training](https://unsplash.com/photos/woman-lifting-heavy-weights-in-a-gym-SMWRje9f4uk)
-
-
-The gym and training photographs were refreshed using direct Pexels CDN image URLs. They are illustrative stock images, not photos of the actual club.
+- [Modern gym interior with fitness equipment — AJ Ahamad](https://www.pexels.com/photo/modern-gym-interior-with-fitness-equipment-29149073/)
+- [Modern gym interior with weight training equipment — Foad Shariyati](https://www.pexels.com/photo/modern-gym-interior-with-weight-training-equipment-29526372/)
+- [Personal trainer helping a woman work out — Ketut Subiyanto](https://www.pexels.com/photo/personal-trainer-helping-woman-work-out-4854267/)
+- [Personal trainer coaching women in gym — RDNE Stock project](https://www.pexels.com/photo/healthy-women-strength-fitness-6539795/)
+- [Determined man lifting a barbell — Ketut Subiyanto](https://www.pexels.com/photo/determined-man-lifting-a-barbell-4720777/)
