@@ -72,10 +72,12 @@ SIMPLE_JWT = {
 
 ROOT_URLCONF = 'sport.urls'
 
+# Templates
+# Keep app templates enabled and add the project-level templates directory.
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
