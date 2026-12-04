@@ -97,7 +97,7 @@ The admin can approve membership requests using **تأیید درخواست و �
 
 ### Deployment and GitHub Pages
 
-GitHub Pages serves the static frontend only. Django must run on a separate Python host. The landing page currently uses `https://django-sport.iran.liara.run/api/club` as its default API base. Update `SPORT_API_BASE` in the script in both `index.html` and `templates/home/index.html` when the backend uses another domain.
+GitHub Pages serves the static frontend only. Django must run on a separate Python host. The landing page currently uses `https://django-sport.iran.liara.run/api/club` as its default API base. Update `API_BASE_URL` in `assets/js/config.js` when the backend uses another domain. Django loads the same configuration from `static/js/config.js`.
 
 Set `CORS_ALLOWED_ORIGINS` to include `https://aali-gh.github.io`. Set `DJANGO_ALLOWED_HOSTS` to the backend host, and configure `DB_ENGINE`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST` and `DB_PORT` for the production database.
 
