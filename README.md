@@ -6,9 +6,24 @@ A Persian, RTL fitness-club landing page added to the existing Django project.
 
 The homepage is served by Django at `/` using:
 
-- `templates/home/index.html` — complete landing page markup, styles and vanilla JavaScript
+- `index.html` — GitHub Pages homepage
+- `templates/home/index.html` — Django homepage using shared static assets
+- `assets/css/site.css` — shared responsive design system
+- `assets/js/site.js` — shared navigation, member flows and API integration
 - `sport/urls.py` — homepage route; existing API and admin routes remain available
 - `sport/settings.py` — project-level template directory
+
+## Website pages
+
+- `index.html` — public homepage
+- `about.html` — club introduction and philosophy
+- `programs.html` — training program directory with category filters
+- `trainers.html` — trainer directory
+- `membership.html` — membership plans and joining process
+- `contact.html` — contact and enquiry form
+- `login.html` / `register.html` — member authentication
+- `dashboard.html` — member dashboard, subscriptions and joining requests
+- `admin-dashboard.html` — staff-only summary dashboard with a link to Django Admin
 
 ## Features
 
@@ -42,11 +57,11 @@ Open `http://127.0.0.1:8000/`. The project reads environment variables from `.en
 
 ## Customize before publishing
 
-The current content is demo content for a sample club named **فیت‌زون / FITZONE**. Before using it for a real gym, update the sample address, phone number, opening hours, trainer names, membership prices and social links in `templates/home/index.html`.
+The current content is demo content for a sample club named **فیت‌زون / FITZONE**. Before using it for a real gym, update the sample address, phone number, opening hours and social links. Replace sample trainers, images and prices through Django Admin or the seed migration data.
 
 The public contact form submits to the Django contact API. Member registration, JWT login, membership requests and the member dashboard are connected to the new club API when the backend is deployed and the API URL is configured.
 
-Images are loaded from Unsplash and the font/icon libraries are loaded from public CDNs, so those assets require an internet connection.
+Images are loaded from Unsplash and the font/icon libraries are loaded from public CDNs, so those assets require an internet connection. The shared stylesheet and JavaScript live under `assets/`; Django exposes that folder through staticfiles, while GitHub Pages serves it directly.
 
 ## Existing backend
 
