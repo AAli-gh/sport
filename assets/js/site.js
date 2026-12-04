@@ -156,7 +156,7 @@
       card.dataset.category = program.category || "all";
       const img = document.createElement("img");
       img.loading = "lazy";
-      img.src = imageUrl(program.image_url, "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=80");
+      img.src = imageUrl(program.image_url, "https://images.pexels.com/photos/4720777/pexels-photo-4720777.jpeg?cs=srgb&dl=pexels-ketut-subiyanto-4720777.jpg&fm=jpg");
       img.alt = program.name;
       card.appendChild(img);
       const body = document.createElement("div");
@@ -181,7 +181,7 @@
       photo.className = "trainer-photo";
       const img = document.createElement("img");
       img.loading = "lazy";
-      img.src = imageUrl(trainer.image_url, "https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=700&q=80");
+      img.src = imageUrl(trainer.image_url, "https://images.pexels.com/photos/4854267/pexels-photo-4854267.jpeg?cs=srgb&dl=pexels-ketut-subiyanto-4854267.jpg&fm=jpg");
       img.alt = trainer.name;
       photo.appendChild(img);
       addText(photo, "span", trainer.years_experience ? Number(trainer.years_experience).toLocaleString("fa-IR") + " سال تجربه" : "تیم فیت‌زون", "trainer-tag");
