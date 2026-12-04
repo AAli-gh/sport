@@ -155,7 +155,7 @@
   
   // Change API_BASE_URL here when the Django service is deployed on another host.
   window.SPORT_CONFIG = window.SPORT_CONFIG || {};
-  const SPORT_API_BASE = (window.SPORT_CONFIG.API_BASE_URL || "https://django-sport.iran.liara.run/api/club").replace(/\\/+$/, "");
+  const SPORT_API_BASE = window.SPORT_CONFIG.API_BASE_URL || "https://django-sport.iran.liara.run/api/club";
   const ACCESS_KEY = "sport_access_token";
   let publicPlans = [];
   let pendingPlanId = null;
