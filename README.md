@@ -106,3 +106,15 @@ The frontend stores access and refresh tokens in browser session storage. Paymen
 ### Tests
 
 Run `python manage.py test club`. Tests cover public data, member registration, password hashing, authenticated membership requests and public contact submissions.
+
+
+## Image credits
+
+The updated website uses illustrative fitness photography from Unsplash. The photos are examples, not pictures of the actual club premises or confirmed staff. Replace them with real club photos before presenting the website as a tour of the physical location.
+
+- [Palak Pitroda — modern gym interior](https://unsplash.com/photos/modern-gym-with-treadmills-and-exercise-equipment-M60S0E3XuM8)
+- [Vitaly Gariev — trainer coaching a lifter](https://unsplash.com/photos/man-teaching-woman-weightlifting-in-gym-KcEoH5nbdOU)
+- [Samuel Girven — dumbbell training](https://unsplash.com/photos/a-man-working-out-with-dumbs-in-a-gym-uYi2jyRpXDI)
+- [Sergio Kian — gym exercise and recovery](https://unsplash.com/photos/a-group-of-people-doing-exercises-in-a-gym-F2vHthxp2dE)
+- [Land O'Lakes, Inc. — strength training](https://unsplash.com/photos/woman-lifting-weights-in-a-gym-IYLLF511aOY)
+- [Rodrigo Rodrigues — weight training](https://unsplash.com/photos/woman-lifting-heavy-weights-in-a-gym-SMWRje9f4uk)
