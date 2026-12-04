@@ -40,15 +40,15 @@
   .dashboard-section-title{font-size:16px;margin:20px 0 8px}
   .member-request-box{padding:16px;border:1px solid #c6ff0040;background:#c6ff0008;border-radius:12px;margin-top:16px}
   .member-request-box h4{margin:0 0 12px}
-  .nav-actions #authOpenBtn{display:inline-flex}
-  @media(max-width:700px){.nav-actions #authOpenBtn{display:none}.modal-panel{padding:20px}.member-summary{grid-template-columns:1fr 1fr}.dashboard-row{align-items:flex-start}}
+  .nav-actions #authOpenBtn{display:inline-flex}.mobile-auth-link{display:none}
+  @media(max-width:700px){.nav-actions #authOpenBtn{display:none}.mobile-auth-link{display:block;color:var(--lime)!important;border-top:1px solid var(--line);padding-top:12px;margin-top:8px}.modal-panel{padding:20px}.member-summary{grid-template-columns:1fr 1fr}.dashboard-row{align-items:flex-start}}
 
   </style>
 </head>
 <body>
 <header class="site-header"><div class="container nav">
   <a class="brand" href="#home"><span class="brand-mark">F</span><span>FIT<em>ZONE</em></span></a>
-  <nav class="nav-links" id="navLinks"><a href="#home">خانه</a><a href="#about">درباره ما</a><a href="#features">امکانات</a><a href="#programs">برنامه‌ها</a><a href="#trainers">مربیان</a><a href="#plans">تعرفه‌ها</a><a href="#contact">تماس با ما</a></nav>
+  <nav class="nav-links" id="navLinks"><a href="#home">خانه</a><a href="#about">درباره ما</a><a href="#features">امکانات</a><a href="#programs">برنامه‌ها</a><a href="#trainers">مربیان</a><a href="#plans">تعرفه‌ها</a><a href="#contact">تماس با ما</a><a href="#members" id="mobileAuthLink" class="mobile-auth-link">ورود / ثبت‌نام اعضا</a></nav>
   <div class="nav-actions"><button class="btn btn-outline" id="authOpenBtn" type="button">ورود اعضا</button><a class="btn btn-primary" href="#plans">شروع عضویت <i class="fa-solid fa-arrow-left"></i></a><button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false"><i class="fa-solid fa-bars"></i></button></div>
 </div></header>
 <main>
@@ -388,6 +388,13 @@
     showModal("authModal");
   }
   document.getElementById("authOpenBtn").addEventListener("click", function() { openAuth("login"); });
+  document.getElementById("mobileAuthLink").addEventListener("click", function(event) {
+    event.preventDefault();
+    nav.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    openAuth("login");
+  });
   document.querySelectorAll("[data-auth-mode]").forEach(function(button) {
     button.addEventListener("click", function() { setAuthMode(button.dataset.authMode); });
   });
