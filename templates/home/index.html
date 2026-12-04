@@ -14,13 +14,42 @@
   @media(max-width:900px){.nav-links{gap:15px}.nav-links a{font-size:12px}.about-grid{gap:35px}.program-card{height:310px}.gallery-grid{grid-template-rows:170px 170px}.footer-grid{grid-template-columns:1fr 1fr}}
   @media(max-width:700px){.container{width:min(100% - 30px,560px)}.section{padding:72px 0}.section-head{display:block}.section-head p{margin-top:15px}.nav{height:68px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:68px;right:0;left:0;background:#10120f;padding:18px 25px 24px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line)}.nav-links.open{display:flex}.nav-actions>.btn{display:none}.hero{min-height:760px;padding:125px 0 70px;background-position:58% center}.hero h1{font-size:53px}.hero-copy{font-size:15px}.hero-stats{gap:22px;margin-top:40px}.stat strong{font-size:23px}.hero-note{display:none}.about-grid,.contact-grid{grid-template-columns:1fr}.about-visual{min-height:390px;order:2}.feature-grid,.program-grid,.trainer-grid,.plans{grid-template-columns:1fr}.feature-card{padding:23px}.program-card{height:330px}.trainer img{height:340px}.cta-inner{display:block}.cta-inner .btn{margin-top:25px}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}.gallery-grid img:first-child{grid-row:auto;grid-column:span 2}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.contact-form{padding:20px}.footer-grid{grid-template-columns:1fr 1fr;gap:25px}.copyright{display:block;text-align:center}.copyright span{display:block;margin:5px}}
   @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+  [hidden]{display:none!important}
+  .modal-backdrop{position:fixed;inset:0;z-index:60;background:#000b;backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}
+  .modal-backdrop.is-open{display:flex}
+  .modal-panel{width:min(560px,100%);max-height:min(90vh,850px);overflow:auto;background:#111410;border:1px solid #ffffff24;border-radius:16px;padding:26px;box-shadow:0 24px 80px #0009;position:relative}
+  .modal-panel.wide{width:min(760px,100%)}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+  .modal-head h3{margin:0;font-size:24px}
+  .modal-close{width:38px;height:38px;border:1px solid var(--line);border-radius:8px;background:#ffffff08;color:white;cursor:pointer}
+  .modal-intro{color:var(--muted);font-size:13px;margin:-10px 0 20px}
+  .modal-form{display:grid;gap:14px}
+  .modal-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+  .text-action{border:0;background:none;color:var(--lime);cursor:pointer;padding:8px}
+  .api-message{font-size:13px;color:var(--lime);min-height:22px;margin-top:10px}
+  .api-message.error{color:#ff8b8b}
+  .member-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+  .member-stat{padding:14px;background:#ffffff08;border:1px solid var(--line);border-radius:10px}
+  .member-stat strong{display:block;font-size:22px;color:var(--lime)}
+  .member-stat small{color:var(--muted);font-size:11px}
+  .dashboard-list{display:grid;gap:9px;margin:12px 0 20px}
+  .dashboard-row{padding:13px;border:1px solid var(--line);background:#ffffff06;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:13px}
+  .dashboard-row small{display:block;color:var(--muted)}
+  .status-pill{white-space:nowrap;padding:4px 9px;border-radius:30px;background:#c6ff0019;color:var(--lime);font-size:11px}
+  .dashboard-section-title{font-size:16px;margin:20px 0 8px}
+  .member-request-box{padding:16px;border:1px solid #c6ff0040;background:#c6ff0008;border-radius:12px;margin-top:16px}
+  .member-request-box h4{margin:0 0 12px}
+  .nav-actions #authOpenBtn{display:inline-flex}
+  @media(max-width:700px){.nav-actions #authOpenBtn{display:none}.modal-panel{padding:20px}.member-summary{grid-template-columns:1fr 1fr}.dashboard-row{align-items:flex-start}}
+
   </style>
 </head>
 <body>
 <header class="site-header"><div class="container nav">
   <a class="brand" href="#home"><span class="brand-mark">F</span><span>FIT<em>ZONE</em></span></a>
   <nav class="nav-links" id="navLinks"><a href="#home">خانه</a><a href="#about">درباره ما</a><a href="#features">امکانات</a><a href="#programs">برنامه‌ها</a><a href="#trainers">مربیان</a><a href="#plans">تعرفه‌ها</a><a href="#contact">تماس با ما</a></nav>
-  <div class="nav-actions"><a class="btn btn-primary" href="#plans">شروع عضویت <i class="fa-solid fa-arrow-left"></i></a><button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false"><i class="fa-solid fa-bars"></i></button></div>
+  <div class="nav-actions"><button class="btn btn-outline" id="authOpenBtn" type="button">ورود اعضا</button><a class="btn btn-primary" href="#plans">شروع عضویت <i class="fa-solid fa-arrow-left"></i></a><button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false"><i class="fa-solid fa-bars"></i></button></div>
 </div></header>
 <main>
 <section class="hero" id="home"><div class="container"><div class="hero-content">
@@ -40,20 +69,20 @@
   <article class="feature-card reveal"><div class="feature-icon"><i class="fa-solid fa-shower"></i></div><h3>امکانات رفاهی</h3><p>فضای مناسب رختکن و امکانات موردنیاز پیش و پس از تمرین.</p></article>
   <article class="feature-card reveal"><div class="feature-icon"><i class="fa-solid fa-heart-pulse"></i></div><h3>پیگیری پیشرفت</h3><p>بررسی روند تمرین و کمک به حفظ انگیزه در مسیر رسیدن به هدف.</p></article>
 </div></div></section>
-<section class="section" id="programs"><div class="container"><div class="section-head reveal"><div><span class="eyebrow">مسیر تمرینی تو</span><h2>هدف تو، برنامه <span style="color:var(--lime)">تو</span></h2></div><p>فرقی نمی‌کند تازه شروع کرده باشی یا ورزشکار حرفه‌ای باشی؛ برای هر هدفی یک مسیر وجود دارد.</p></div><div class="program-grid">
+<section class="section" id="programs"><div class="container"><div class="section-head reveal"><div><span class="eyebrow">مسیر تمرینی تو</span><h2>هدف تو، برنامه <span style="color:var(--lime)">تو</span></h2></div><p>فرقی نمی‌کند تازه شروع کرده باشی یا ورزشکار حرفه‌ای باشی؛ برای هر هدفی یک مسیر وجود دارد.</p></div><div class="program-grid" id="programGrid">
   <article class="program-card reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=850&q=80" alt="تمرین قدرتی"><div class="program-info"><small>01 / قدرت</small><h3>بدنسازی و عضله‌سازی</h3><p>ساخت قدرت، حجم و استقامت عضلانی</p></div></article>
   <article class="program-card reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=850&q=80" alt="تمرین فیتنس"><div class="program-info"><small>02 / تناسب اندام</small><h3>فیتنس و چربی‌سوزی</h3><p>افزایش تحرک و رسیدن به فرم دلخواه</p></div></article>
   <article class="program-card reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=850&q=80" alt="تمرین هوازی"><div class="program-info"><small>03 / انرژی</small><h3>تمرینات هوازی</h3><p>بهبود استقامت و سلامت قلب</p></div></article>
 </div></div></section>
-<section class="section" id="trainers" style="background:#101210"><div class="container"><div class="section-head reveal"><div><span class="eyebrow">تیم حرفه‌ای ما</span><h2>همراهانی برای <span style="color:var(--lime)">بهتر شدن</span></h2></div><p>مربیانی که در هر قدم از مسیر، برای تمرین اصولی‌تر و پیشرفت پایدار کنارت هستند.</p></div><div class="trainer-grid">
+<section class="section" id="trainers" style="background:#101210"><div class="container"><div class="section-head reveal"><div><span class="eyebrow">تیم حرفه‌ای ما</span><h2>همراهانی برای <span style="color:var(--lime)">بهتر شدن</span></h2></div><p>مربیانی که در هر قدم از مسیر، برای تمرین اصولی‌تر و پیشرفت پایدار کنارت هستند.</p></div><div class="trainer-grid" id="trainerGrid">
   <article class="trainer reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=700&q=80" alt="مربی بدنسازی"><div class="trainer-info"><h3>مربی قدرت و بدنسازی</h3><p>تمرینات قدرتی و عضله‌سازی</p></div></article>
   <article class="trainer reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80" alt="مربی فیتنس"><div class="trainer-info"><h3>مربی فیتنس</h3><p>تناسب اندام و آمادگی جسمانی</p></div></article>
   <article class="trainer reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=700&q=80" alt="مربی تمرین خصوصی"><div class="trainer-info"><h3>مربی تمرین خصوصی</h3><p>برنامه‌ریزی و همراهی اختصاصی</p></div></article>
 </div></div></section>
-<section class="section" id="plans"><div class="container"><div class="section-head reveal"><div><span class="eyebrow">پلن‌های عضویت</span><h2>برای شروع، یک <span style="color:var(--lime)">انتخاب کن</span></h2></div><p>پلنی را انتخاب کن که با برنامه و هدف تو هماهنگ‌تر است. جزئیات و قیمت‌ها نمونه هستند و قابل ویرایش‌اند.</p></div><div class="plans">
-  <article class="plan reveal"><h3>پایه</h3><p>برای شروع یک مسیر تازه</p><div class="price">۱,۲۰۰,۰۰۰ <small>تومان / ماه</small></div><ul><li><i class="fa-solid fa-check"></i> دسترسی به تجهیزات عمومی</li><li><i class="fa-solid fa-check"></i> استفاده از فضای تمرین</li><li><i class="fa-solid fa-check"></i> رختکن و امکانات رفاهی</li><li><i class="fa-solid fa-check"></i> راهنمایی اولیه تمرین</li></ul><a href="#contact" class="btn btn-outline">انتخاب پلن</a></article>
-  <article class="plan featured reveal"><span class="popular">پیشنهاد ویژه</span><h3>حرفه‌ای</h3><p>برای پیشرفت هدفمند</p><div class="price">۲,۴۰۰,۰۰۰ <small>تومان / ماه</small></div><ul><li><i class="fa-solid fa-check"></i> تمام امکانات پلن پایه</li><li><i class="fa-solid fa-check"></i> برنامه تمرینی اختصاصی</li><li><i class="fa-solid fa-check"></i> مشاوره دوره‌ای مربی</li><li><i class="fa-solid fa-check"></i> ارزیابی روند پیشرفت</li></ul><a href="#contact" class="btn btn-primary">انتخاب پلن</a></article>
-  <article class="plan reveal"><h3>VIP</h3><p>تجربه تمرینی اختصاصی</p><div class="price">۴,۵۰۰,۰۰۰ <small>تومان / ماه</small></div><ul><li><i class="fa-solid fa-check"></i> تمام امکانات پلن حرفه‌ای</li><li><i class="fa-solid fa-check"></i> جلسات مربی خصوصی</li><li><i class="fa-solid fa-check"></i> مشاوره تغذیه</li><li><i class="fa-solid fa-check"></i> پیگیری اختصاصی برنامه</li></ul><a href="#contact" class="btn btn-outline">انتخاب پلن</a></article>
+<section class="section" id="plans"><div class="container"><div class="section-head reveal"><div><span class="eyebrow">پلن‌های عضویت</span><h2>برای شروع، یک <span style="color:var(--lime)">انتخاب کن</span></h2></div><p>پلنی را انتخاب کن که با برنامه و هدف تو هماهنگ‌تر است. جزئیات و قیمت‌ها نمونه هستند و قابل ویرایش‌اند.</p></div><div class="plans" id="plansGrid">
+  <article class="plan reveal"><h3>پایه</h3><p>برای شروع یک مسیر تازه</p><div class="price">۱,۲۰۰,۰۰۰ <small>تومان / ماه</small></div><ul><li><i class="fa-solid fa-check"></i> دسترسی به تجهیزات عمومی</li><li><i class="fa-solid fa-check"></i> استفاده از فضای تمرین</li><li><i class="fa-solid fa-check"></i> رختکن و امکانات رفاهی</li><li><i class="fa-solid fa-check"></i> راهنمایی اولیه تمرین</li></ul><button type="button" class="btn btn-outline" data-choose-plan data-plan-name="پایه">انتخاب پلن</button></article>
+  <article class="plan featured reveal"><span class="popular">پیشنهاد ویژه</span><h3>حرفه‌ای</h3><p>برای پیشرفت هدفمند</p><div class="price">۲,۴۰۰,۰۰۰ <small>تومان / ماه</small></div><ul><li><i class="fa-solid fa-check"></i> تمام امکانات پلن پایه</li><li><i class="fa-solid fa-check"></i> برنامه تمرینی اختصاصی</li><li><i class="fa-solid fa-check"></i> مشاوره دوره‌ای مربی</li><li><i class="fa-solid fa-check"></i> ارزیابی روند پیشرفت</li></ul><button type="button" class="btn btn-primary" data-choose-plan data-plan-name="حرفه‌ای">انتخاب پلن</button></article>
+  <article class="plan reveal"><h3>VIP</h3><p>تجربه تمرینی اختصاصی</p><div class="price">۴,۵۰۰,۰۰۰ <small>تومان / ماه</small></div><ul><li><i class="fa-solid fa-check"></i> تمام امکانات پلن حرفه‌ای</li><li><i class="fa-solid fa-check"></i> جلسات مربی خصوصی</li><li><i class="fa-solid fa-check"></i> مشاوره تغذیه</li><li><i class="fa-solid fa-check"></i> پیگیری اختصاصی برنامه</li></ul><button type="button" class="btn btn-outline" data-choose-plan data-plan-name="VIP">انتخاب پلن</button></article>
 </div></div></section>
 <section class="section testimonials"><div class="container quote reveal"><div class="quote-mark"><i class="fa-solid fa-quote-right"></i></div><blockquote>«تغییر واقعی از یک تصمیم کوچک شروع می‌شه؛ مهم اینه که هر روز برای هدفی که داری قدم برداری.»</blockquote><cite>— فلسفه تمرین در فیت‌زون</cite></div></section>
 <section class="section" id="gallery"><div class="container"><div class="section-head reveal"><div><span class="eyebrow">نگاهی به فضای ما</span><h2>انرژی را <span style="color:var(--lime)">از نزدیک</span> ببین</h2></div><p>فضایی برای تمرکز، تلاش و ساختن عادت‌های بهتر.</p></div><div class="gallery-grid reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80" alt="فضای باشگاه"><img loading="lazy" src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=700&q=80" alt="تمرین با وزنه"><img loading="lazy" src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=700&q=80" alt="تجهیزات باشگاه"><img loading="lazy" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80" alt="تمرین ورزشی"><img loading="lazy" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=80" alt="تمرین قدرتی"></div></div></section>
@@ -61,6 +90,59 @@
 <section class="section" id="contact"><div class="container contact-grid"><div class="contact-info reveal"><span class="eyebrow">ارتباط با ما</span><h2>برای شروع آماده‌ای؟</h2><p>سؤالت رو بپرس یا برای بازدید و دریافت مشاوره با ما در ارتباط باش.</p><div class="contact-line"><i class="fa-solid fa-location-dot"></i><div><strong>آدرس باشگاه</strong><small>آدرس مجموعه را اینجا وارد کنید</small></div></div><div class="contact-line"><i class="fa-solid fa-phone"></i><div><strong>شماره تماس</strong><small dir="ltr">۰۲۱-۱۲۳۴۵۶۷۸</small></div></div><div class="contact-line"><i class="fa-regular fa-clock"></i><div><strong>ساعات کاری</strong><small>شنبه تا پنجشنبه، ۷ صبح تا ۱۱ شب</small></div></div></div>
 <form class="contact-form reveal" id="contactForm"><div class="form-grid"><div class="field"><label for="name">نام و نام خانوادگی</label><input id="name" name="name" placeholder="نام شما" required></div><div class="field"><label for="phone">شماره تماس</label><input id="phone" name="phone" type="tel" inputmode="tel" placeholder="۰۹۱۲۱۲۳۴۵۶۷" required></div><div class="field full"><label for="interest">موضوع درخواست</label><input id="interest" name="interest" placeholder="مثلاً مشاوره عضویت یا برنامه تمرینی"></div><div class="field full"><label for="message">پیام شما</label><textarea id="message" name="message" placeholder="چطور می‌تونیم کمکت کنیم؟"></textarea></div></div><button class="btn btn-primary" type="submit">ارسال درخواست <i class="fa-solid fa-arrow-left"></i></button><div class="form-status" id="formStatus" role="status" aria-live="polite"></div></form></div></section>
 </main>
+
+<div class="modal-backdrop" id="authModal" aria-hidden="true">
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-head"><h3 id="authTitle">ورود به حساب اعضا</h3><button class="modal-close" type="button" data-close-modal aria-label="بستن"><i class="fa-solid fa-xmark"></i></button></div>
+    <p class="modal-intro" id="authIntro">برای مشاهده وضعیت عضویت و ارسال درخواست پلن وارد حساب خود شوید.</p>
+    <form class="modal-form" id="loginForm">
+      <div class="field"><label for="loginUsername">نام کاربری</label><input id="loginUsername" name="username" autocomplete="username" required></div>
+      <div class="field"><label for="loginPassword">رمز عبور</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-primary" type="submit">ورود به حساب</button>
+      <div class="modal-actions"><span class="modal-intro">حساب کاربری نداری؟</span><button class="text-action" type="button" data-auth-mode="register">ثبت‌نام عضو جدید</button></div>
+    </form>
+    <form class="modal-form" id="registerForm" hidden>
+      <div class="form-grid">
+        <div class="field"><label for="registerFirst">نام</label><input id="registerFirst" name="first_name" autocomplete="given-name"></div>
+        <div class="field"><label for="registerLast">نام خانوادگی</label><input id="registerLast" name="last_name" autocomplete="family-name"></div>
+        <div class="field"><label for="registerUsername">نام کاربری</label><input id="registerUsername" name="username" minlength="3" autocomplete="username" required></div>
+        <div class="field"><label for="registerPhone">شماره موبایل</label><input id="registerPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+        <div class="field full"><label for="registerEmail">ایمیل</label><input id="registerEmail" name="email" type="email" autocomplete="email" required></div>
+        <div class="field full"><label for="registerPassword">رمز عبور (حداقل ۸ کاراکتر)</label><input id="registerPassword" name="password" type="password" minlength="8" autocomplete="new-password" required></div>
+      </div>
+      <button class="btn btn-primary" type="submit">ساخت حساب کاربری</button>
+      <div class="modal-actions"><span class="modal-intro">قبلاً ثبت‌نام کرده‌ای؟</span><button class="text-action" type="button" data-auth-mode="login">ورود به حساب</button></div>
+    </form>
+    <div class="api-message" id="authMessage" role="status" aria-live="polite"></div>
+  </section>
+</div>
+<div class="modal-backdrop" id="memberModal" aria-hidden="true">
+  <section class="modal-panel wide" role="dialog" aria-modal="true" aria-labelledby="memberTitle">
+    <div class="modal-head"><div><h3 id="memberTitle">پنل اعضا</h3><small id="memberWelcome" style="color:var(--muted)">حساب کاربری</small></div><button class="modal-close" type="button" data-close-modal aria-label="بستن"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="member-summary">
+      <div class="member-stat"><strong id="membershipCount">۰</strong><small>اشتراک‌ها</small></div>
+      <div class="member-stat"><strong id="requestCount">۰</strong><small>درخواست‌ها</small></div>
+      <div class="member-stat"><strong id="memberStatus">فعال</strong><small>وضعیت حساب</small></div>
+    </div>
+    <h4 class="dashboard-section-title">اشتراک‌های من</h4><div class="dashboard-list" id="myMemberships"><p class="modal-intro">در حال دریافت اطلاعات...</p></div>
+    <h4 class="dashboard-section-title">درخواست‌های من</h4><div class="dashboard-list" id="myRequests"><p class="modal-intro">در حال دریافت اطلاعات...</p></div>
+    <div class="member-request-box">
+      <h4>درخواست عضویت جدید</h4>
+      <form class="modal-form" id="membershipRequestForm">
+        <div class="form-grid">
+          <div class="field"><label for="memberFullName">نام و نام خانوادگی</label><input id="memberFullName" name="full_name" required></div>
+          <div class="field"><label for="memberPhone">شماره موبایل</label><input id="memberPhone" name="phone" type="tel" required></div>
+          <div class="field full"><label for="memberPlan">پلن موردنظر</label><select id="memberPlan" name="plan" required style="background:#0d0f0d;border:1px solid #ffffff20;border-radius:8px;padding:12px;color:white"><option value="">در حال دریافت پلن‌ها...</option></select></div>
+          <div class="field full"><label for="memberMessage">توضیحات (اختیاری)</label><textarea id="memberMessage" name="message" rows="3"></textarea></div>
+        </div>
+        <button class="btn btn-primary" type="submit">ثبت درخواست عضویت</button>
+      </form>
+    </div>
+    <div class="modal-actions"><button class="text-action" type="button" id="logoutBtn">خروج از حساب</button><button class="btn btn-outline" type="button" data-close-modal>بستن پنل</button></div>
+    <div class="api-message" id="memberMessageStatus" role="status" aria-live="polite"></div>
+  </section>
+</div>
+
 <footer class="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="#home"><span class="brand-mark">F</span><span>FIT<em>ZONE</em></span></a><p>فیت‌زون؛ جایی برای ساختن قدرت، سلامتی و نسخه بهتر خودت. هر روز یک قدم جلوتر.</p></div><div><h4>دسترسی سریع</h4><div class="footer-links"><a href="#about">درباره ما</a><a href="#features">امکانات</a><a href="#programs">برنامه‌ها</a><a href="#plans">تعرفه‌ها</a></div></div><div><h4>خدمات</h4><div class="footer-links"><a href="#programs">بدنسازی</a><a href="#programs">فیتنس</a><a href="#trainers">مربی خصوصی</a><a href="#contact">مشاوره</a></div></div><div><h4>شبکه‌های اجتماعی</h4><div class="footer-links"><a href="#">اینستاگرام</a><a href="#">تلگرام</a><a href="#">واتساپ</a></div></div></div><div class="copyright"><span>© تمام حقوق این وب‌سایت محفوظ است.</span><span>ساخته‌شده برای یک شروع قدرتمند 💚</span></div></div></footer>
 <script>
   const toggle=document.getElementById('menuToggle'),nav=document.getElementById('navLinks');
@@ -70,6 +152,359 @@
   document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
   const statsObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const el=entry.target,target=Number(el.dataset.count);let start=0;const step=Math.max(1,Math.ceil(target/45));const timer=setInterval(()=>{start=Math.min(target,start+step);el.textContent=start.toLocaleString('fa-IR');if(start>=target)clearInterval(timer)},25);statsObserver.unobserve(el)}}),{threshold:.5});
   document.querySelectorAll('[data-count]').forEach(el=>statsObserver.observe(el));
-  document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formStatus').textContent='درخواست شما در این نسخه نمایشی ثبت نمی‌شود؛ برای اتصال فرم به بک‌اند، API یا سرویس پیام‌رسان را تنظیم کنید.'});
+  
+  // Change API_BASE_URL here when the Django service is deployed on another host.
+  window.SPORT_CONFIG = window.SPORT_CONFIG || {};
+  const SPORT_API_BASE = (window.SPORT_CONFIG.API_BASE_URL || "https://django-sport.iran.liara.run/api/club").replace(/\\/+$/, "");
+  const ACCESS_KEY = "sport_access_token";
+  let publicPlans = [];
+  let pendingPlanId = null;
+
+  async function clubApi(path, options, needsAuth) {
+    options = options || {};
+    const headers = new Headers(options.headers || {});
+    if (options.body && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
+    if (needsAuth) {
+      const token = sessionStorage.getItem(ACCESS_KEY);
+      if (token) headers.set("Authorization", "Bearer " + token);
+    }
+    let response;
+    try {
+      response = await fetch(SPORT_API_BASE + path, Object.assign({}, options, {headers: headers}));
+    } catch (error) {
+      throw new Error("ارتباط با سرور برقرار نشد. آدرس API و وضعیت سرور را بررسی کنید.");
+    }
+    let data = {};
+    try { data = await response.json(); } catch (error) { data = {}; }
+    if (!response.ok) {
+      let detail = data.detail || data.error || data.message;
+      if (!detail && typeof data === "object") {
+        const first = Object.values(data)[0];
+        detail = Array.isArray(first) ? first.join(" ") : first;
+      }
+      throw new Error(detail || "درخواست انجام نشد. دوباره تلاش کنید.");
+    }
+    return data;
+  }
+
+  function showMessage(elementId, message, isError) {
+    const element = document.getElementById(elementId);
+    if (!element) return;
+    element.textContent = message || "";
+    element.classList.toggle("error", Boolean(isError));
+  }
+  function showModal(id) {
+    const el = document.getElementById(id);
+    el.classList.add("is-open");
+    el.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function hideModal(id) {
+    const el = document.getElementById(id);
+    el.classList.remove("is-open");
+    el.setAttribute("aria-hidden", "true");
+    if (!document.querySelector(".modal-backdrop.is-open")) document.body.style.overflow = "";
+  }
+  function setAuthMode(mode) {
+    const isRegister = mode === "register";
+    document.getElementById("loginForm").hidden = isRegister;
+    document.getElementById("registerForm").hidden = !isRegister;
+    document.getElementById("authTitle").textContent = isRegister ? "ساخت حساب عضویت" : "ورود به حساب اعضا";
+    document.getElementById("authIntro").textContent = isRegister ? "اطلاعات خود را وارد کنید تا حساب عضویت شما ساخته شود." : "برای مشاهده وضعیت عضویت و ارسال درخواست پلن وارد حساب خود شوید.";
+    showMessage("authMessage", "", false);
+  }
+  function formatFa(value) {
+    return Number(value || 0).toLocaleString("fa-IR");
+  }
+  function addText(parent, tag, text, className) {
+    const node = document.createElement(tag);
+    node.textContent = text || "";
+    if (className) node.className = className;
+    parent.appendChild(node);
+    return node;
+  }
+  function safeImage(url, fallback) {
+    return (typeof url === "string" && /^https:\/\//i.test(url)) ? url : fallback;
+  }
+
+  async function loadClubOverview() {
+    try {
+      const data = await clubApi("/public/overview/");
+      publicPlans = data.plans || [];
+      renderDynamicPlans(publicPlans);
+      renderDynamicPrograms(data.programs || []);
+      renderDynamicTrainers(data.trainers || []);
+      const selector = document.getElementById("memberPlan");
+      selector.innerHTML = "";
+      if (!publicPlans.length) {
+        const option = document.createElement("option");
+        option.value = "";
+        option.textContent = "فعلاً پلن فعالی تعریف نشده است";
+        selector.appendChild(option);
+      } else {
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "پلن موردنظر را انتخاب کنید";
+        selector.appendChild(placeholder);
+        publicPlans.forEach(function(plan) {
+          const option = document.createElement("option");
+          option.value = plan.id;
+          option.textContent = plan.name + " — " + formatFa(plan.price) + " تومان";
+          selector.appendChild(option);
+        });
+      }
+      if (pendingPlanId) selector.value = pendingPlanId;
+    } catch (error) {
+      console.warn("Club public API is not available yet:", error.message);
+    }
+  }
+
+  function renderDynamicPlans(plans) {
+    if (!plans.length) return;
+    const grid = document.getElementById("plansGrid");
+    grid.innerHTML = "";
+    plans.forEach(function(plan) {
+      const card = document.createElement("article");
+      card.className = "plan" + (plan.is_featured ? " featured" : "") + " reveal visible";
+      if (plan.is_featured) addText(card, "span", "پیشنهاد ویژه", "popular");
+      addText(card, "h3", plan.name);
+      addText(card, "p", plan.description || ("اعتبار " + plan.duration_days + " روزه"));
+      const price = addText(card, "div", formatFa(plan.price), "price");
+      addText(price, "small", " تومان / " + formatFa(plan.duration_days) + " روز");
+      const list = document.createElement("ul");
+      (plan.features || []).forEach(function(feature) {
+        const item = document.createElement("li");
+        const icon = document.createElement("i");
+        icon.className = "fa-solid fa-check";
+        item.appendChild(icon);
+        item.appendChild(document.createTextNode(" " + feature));
+        list.appendChild(item);
+      });
+      card.appendChild(list);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn " + (plan.is_featured ? "btn-primary" : "btn-outline");
+      button.textContent = "انتخاب پلن";
+      button.dataset.choosePlan = "true";
+      button.dataset.planId = plan.id;
+      card.appendChild(button);
+      grid.appendChild(card);
+    });
+  }
+
+  function renderDynamicPrograms(programs) {
+    if (!programs.length) return;
+    const grid = document.getElementById("programGrid");
+    grid.innerHTML = "";
+    programs.forEach(function(program, index) {
+      const card = document.createElement("article");
+      card.className = "program-card reveal visible";
+      const img = document.createElement("img");
+      img.loading = "lazy";
+      img.src = safeImage(program.image_url, "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=850&q=80");
+      img.alt = program.name;
+      card.appendChild(img);
+      const info = document.createElement("div");
+      info.className = "program-info";
+      addText(info, "small", String(index + 1).padStart(2, "0") + " / " + (program.category || "تمرین"));
+      addText(info, "h3", program.name);
+      addText(info, "p", program.description);
+      card.appendChild(info);
+      grid.appendChild(card);
+    });
+  }
+
+  function renderDynamicTrainers(trainers) {
+    if (!trainers.length) return;
+    const grid = document.getElementById("trainerGrid");
+    grid.innerHTML = "";
+    trainers.forEach(function(trainer) {
+      const card = document.createElement("article");
+      card.className = "trainer reveal visible";
+      const img = document.createElement("img");
+      img.loading = "lazy";
+      img.src = safeImage(trainer.image_url, "https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=700&q=80");
+      img.alt = trainer.name;
+      card.appendChild(img);
+      const info = document.createElement("div");
+      info.className = "trainer-info";
+      addText(info, "h3", trainer.name);
+      addText(info, "p", trainer.title || trainer.specialties || "مربی باشگاه");
+      card.appendChild(info);
+      grid.appendChild(card);
+    });
+  }
+
+  async function openMemberDashboard() {
+    showModal("memberModal");
+    await loadMemberDashboard();
+    if (pendingPlanId) document.getElementById("memberPlan").value = pendingPlanId;
+  }
+  async function loadMemberDashboard() {
+    showMessage("memberMessageStatus", "", false);
+    try {
+      const [me, dashboard] = await Promise.all([
+        clubApi("/auth/me/", {}, true),
+        clubApi("/my/", {}, true)
+      ]);
+      const fullName = [me.user.first_name, me.user.last_name].filter(Boolean).join(" ") || me.user.username;
+      document.getElementById("memberWelcome").textContent = "خوش آمدی، " + fullName;
+      document.getElementById("memberFullName").value = fullName;
+      document.getElementById("memberPhone").value = me.profile.phone || "";
+      document.getElementById("membershipCount").textContent = formatFa(dashboard.memberships.length);
+      document.getElementById("requestCount").textContent = formatFa(dashboard.requests.length);
+      renderDashboardRows("myMemberships", dashboard.memberships, "plan", "status_display", "ends_on");
+      renderDashboardRows("myRequests", dashboard.requests, "plan_name", "status_display", "created_at");
+    } catch (error) {
+      showMessage("memberMessageStatus", error.message, true);
+    }
+  }
+  function renderDashboardRows(targetId, rows, titleKey, statusKey, dateKey) {
+    const target = document.getElementById(targetId);
+    target.innerHTML = "";
+    if (!rows || !rows.length) {
+      addText(target, "p", "هنوز موردی ثبت نشده است.", "modal-intro");
+      return;
+    }
+    rows.forEach(function(row) {
+      const item = document.createElement("div");
+      item.className = "dashboard-row";
+      const left = document.createElement("div");
+      const title = titleKey === "plan" ? (row.plan && row.plan.name) : row[titleKey];
+      addText(left, "strong", title || "درخواست عضویت");
+      addText(left, "small", dateKey === "ends_on" ? ("پایان: " + (row[dateKey] || "در انتظار تأیید")) : ("تاریخ ثبت: " + (row[dateKey] || "—")));
+      item.appendChild(left);
+      addText(item, "span", row[statusKey] || "در حال بررسی", "status-pill");
+      target.appendChild(item);
+    });
+  }
+
+  function openAuth(mode) {
+    if (sessionStorage.getItem(ACCESS_KEY)) {
+      openMemberDashboard();
+      return;
+    }
+    setAuthMode(mode || "login");
+    showModal("authModal");
+  }
+  document.getElementById("authOpenBtn").addEventListener("click", function() { openAuth("login"); });
+  document.querySelectorAll("[data-auth-mode]").forEach(function(button) {
+    button.addEventListener("click", function() { setAuthMode(button.dataset.authMode); });
+  });
+  document.querySelectorAll("[data-close-modal]").forEach(function(button) {
+    button.addEventListener("click", function() {
+      const modal = button.closest(".modal-backdrop");
+      if (modal) hideModal(modal.id);
+    });
+  });
+  document.querySelectorAll(".modal-backdrop").forEach(function(modal) {
+    modal.addEventListener("click", function(event) {
+      if (event.target === modal) hideModal(modal.id);
+    });
+  });
+  document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") document.querySelectorAll(".modal-backdrop.is-open").forEach(function(modal) { hideModal(modal.id); });
+  });
+
+  document.getElementById("loginForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+    showMessage("authMessage", "در حال ورود...", false);
+    const form = new FormData(event.currentTarget);
+    try {
+      const result = await clubApi("/auth/token/", {
+        method: "POST",
+        body: JSON.stringify({username: form.get("username"), password: form.get("password")})
+      });
+      sessionStorage.setItem(ACCESS_KEY, result.access);
+      sessionStorage.setItem("sport_refresh_token", result.refresh);
+      document.getElementById("authOpenBtn").textContent = "پنل من";
+      hideModal("authModal");
+      await openMemberDashboard();
+    } catch (error) { showMessage("authMessage", error.message, true); }
+  });
+
+  document.getElementById("registerForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+    showMessage("authMessage", "در حال ساخت حساب...", false);
+    const form = new FormData(event.currentTarget);
+    const payload = {};
+    ["first_name","last_name","username","phone","email","password"].forEach(function(key) { payload[key] = form.get(key); });
+    try {
+      const result = await clubApi("/auth/register/", {method:"POST", body:JSON.stringify(payload)});
+      sessionStorage.setItem(ACCESS_KEY, result.access);
+      sessionStorage.setItem("sport_refresh_token", result.refresh);
+      document.getElementById("authOpenBtn").textContent = "پنل من";
+      hideModal("authModal");
+      await openMemberDashboard();
+    } catch (error) { showMessage("authMessage", error.message, true); }
+  });
+
+  document.getElementById("membershipRequestForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+    showMessage("memberMessageStatus", "در حال ثبت درخواست...", false);
+    const form = new FormData(event.currentTarget);
+    const payload = {
+      full_name: form.get("full_name"),
+      phone: form.get("phone"),
+      plan: Number(form.get("plan")),
+      message: form.get("message")
+    };
+    try {
+      await clubApi("/membership-requests/", {method:"POST", body:JSON.stringify(payload)}, true);
+      event.currentTarget.reset();
+      await loadMemberDashboard();
+      showMessage("memberMessageStatus", "درخواست عضویت ثبت شد؛ پس از بررسی باشگاه وضعیت آن در همین پنل نمایش داده می‌شود.", false);
+    } catch (error) { showMessage("memberMessageStatus", error.message, true); }
+  });
+
+  document.getElementById("logoutBtn").addEventListener("click", function() {
+    sessionStorage.removeItem(ACCESS_KEY);
+    sessionStorage.removeItem("sport_refresh_token");
+    document.getElementById("authOpenBtn").textContent = "ورود اعضا";
+    hideModal("memberModal");
+  });
+
+  document.addEventListener("click", function(event) {
+    const button = event.target.closest("[data-choose-plan]");
+    if (!button) return;
+    pendingPlanId = button.dataset.planId || null;
+    if (sessionStorage.getItem(ACCESS_KEY)) {
+      openMemberDashboard();
+    } else {
+      openAuth("register");
+    }
+  });
+
+  document.getElementById("contactForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    showMessage("formStatus", "در حال ارسال درخواست...", false);
+    try {
+      await clubApi("/contact/", {
+        method:"POST",
+        body:JSON.stringify({
+          full_name: form.get("name"),
+          phone: form.get("phone"),
+          subject: form.get("interest"),
+          message: form.get("message")
+        })
+      });
+      event.currentTarget.reset();
+      showMessage("formStatus", "پیام شما با موفقیت ثبت شد. همکاران باشگاه با شما تماس می‌گیرند.", false);
+    } catch (error) {
+      showMessage("formStatus", error.message, true);
+    }
+  });
+
+  loadClubOverview();
+  if (sessionStorage.getItem(ACCESS_KEY)) {
+    document.getElementById("authOpenBtn").textContent = "پنل من";
+    clubApi("/auth/me/", {}, true).catch(function() {
+      sessionStorage.removeItem(ACCESS_KEY);
+      sessionStorage.removeItem("sport_refresh_token");
+      document.getElementById("authOpenBtn").textContent = "ورود اعضا";
+    });
+  }
+
 </script>
 </body></html>
