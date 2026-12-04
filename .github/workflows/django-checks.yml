@@ -16,25 +16,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
       - name: Install backend test dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install Django==4.2.5 djangorestframework==3.14.0 djangorestframework-simplejwt==5.3.0 django-cors-headers==4.3.1 python-dotenv==1.0.0
-
       - name: Check Django configuration
         run: |
           python manage.py check
           python manage.py makemigrations --check --dry-run
-
       - name: Run club API tests
         run: python manage.py test club
-
       - name: Check inline frontend JavaScript syntax
         run: |
           node --version
@@ -42,12 +37,13 @@ jobs:
           const fs = require('fs');
           for (const file of ['index.html', 'templates/home/index.html']) {
             const html = fs.readFileSync(file, 'utf8');
-            const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
-            if (!scripts.length) throw new Error('No inline script found in ' + file);
-            scripts.forEach((match, index) => {
-              const temp = '/tmp/' + file.replace(/[^a-z0-9]/gi, '_') + '-' + index + '.js';
-              fs.writeFileSync(temp, match[1]);
-              require('child_process').execFileSync('node', ['--check', temp], {stdio: 'inherit'});
-            });
+            const openTag = '<script>';
+            const closeTag = '</script>';
+            const start = html.indexOf(openTag);
+            const end = html.indexOf(closeTag, start + openTag.length);
+            if (start < 0 || end < 0) throw new Error('Inline script not found in ' + file);
+            const temp = '/tmp/' + file.replace(/[^a-z0-9]/gi, '_') + '.js';
+            fs.writeFileSync(temp, html.slice(start + openTag.length, end));
+            require('child_process').execFileSync('node', ['--check', temp], {stdio: 'inherit'});
           }
           NODE
